@@ -31,10 +31,14 @@ export function navigate(route, section = null) {
     route = HOME;
   }
   if (!window.location.hash.startsWith('#project=') && parseRoute() === route) {
-    const el = section && document.getElementById(section);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
+    if (!section) return window.scrollTo({ top: 0, behavior: 'smooth' });
+    // The lower sections load just after the first screen, so an early click waits for them
+    const go = (tries) => {
+      const el = document.getElementById(section);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      else if (tries) setTimeout(go, 150, tries - 1);
+    };
+    return go(20);
   }
   pendingSection = section;
   window.history.pushState(null, '', routeUrl(route));

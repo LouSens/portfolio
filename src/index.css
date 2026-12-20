@@ -8,28 +8,28 @@
 :root {
   color-scheme: light;
   /* Theme triplets feed Tailwind (white, panel, canvas); see tailwind.config.js. */
-  --fg: 14 42 43;
-  --bg-rgb: 241 245 243;
+  --fg: var(--ink-rgb);
+  --bg-rgb: 242 245 251;
   --panel-rgb: 255 255 255;
-  --bg: #F1F5F3;
+  --bg: var(--paper);
   --surface-1: rgba(255, 255, 255, 0.78);
   --surface-2: rgba(255, 255, 255, 0.9);
   --surface-3: rgba(17, 18, 24, 0.04);
-  --text-1: #0E2A2B;
-  --text-2: #46605F;
-  --text-3: #5E7675;
+  --text-1: rgb(var(--ink-rgb));
+  --text-2: #47536F;
+  --text-3: #5C6885;
   --iso-line: 17 18 24;
   --field-base: #ffffff;
   --dot: rgba(17, 18, 24, 0.09);
-  --accent: #0B6F69;
-  --accent-rgb: 11 111 105;
-  --accent-hover: #095A55;
-  --accent-light: #2A8C85;
-  --accent-dim: rgba(11, 111, 105, 0.08);
-  --accent-glow: rgba(11, 111, 105, 0.16);
+  --accent: #2A55C0;
+  --accent-rgb: 42 85 192;
+  --accent-hover: #21459E;
+  --accent-light: #5A7FDB;
+  --accent-dim: rgba(42, 85, 192, 0.08);
+  --accent-glow: rgba(42, 85, 192, 0.16);
   --border: rgba(17, 18, 24, 0.1);
   --border-hover: rgba(17, 18, 24, 0.22);
-  --border-accent: rgba(11, 111, 105, 0.4);
+  --border-accent: rgba(42, 85, 192, 0.4);
   --radius-card: 24px;
   --radius-pill: 100px;
 

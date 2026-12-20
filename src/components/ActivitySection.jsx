@@ -4,29 +4,26 @@ import { GITHUB_USER } from '../data/portfolioData';
 import { fetchGitHub, readCache, isFresh, summariseCalendar } from '../utils/github';
 import SNAPSHOT from '../data/githubSnapshot.json';
 
-/* The GitHub section: a day-by-day activity map, commits per repository and languages. */
+/* The GitHub section: commits, merged pull requests, a day-by-day activity map and languages. */
 
-const WEEKDAYS = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const nf = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : '–');
 
-const nice = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-
 /* ─── charts: plain SVG, so they follow the theme and weigh nothing ─── */
 
-function Heatmap({ calendar }) {
+function Heatmap({ calendar, last = 53, className = '' }) {
   const cell = 11;
   const gap = 3;
   const left = 28;
   const top = 18;
-  const weeks = calendar.weeks;
+  const weeks = calendar.weeks.slice(-last);
   const w = left + weeks.length * (cell + gap);
   const h = top + 7 * (cell + gap);
   const fills = ['rgb(var(--fg) / 0.07)', 'rgb(var(--accent-rgb) / 0.3)', 'rgb(var(--accent-rgb) / 0.55)', 'rgb(var(--accent-rgb) / 0.8)', 'rgb(var(--accent-rgb) / 1)'];
   let lastMonth = -1;
   return (
-    <div className="overflow-x-auto no-scrollbar -mx-1 px-1">
-      <svg viewBox={`0 0 ${w} ${h}`} className="w-full min-w-[640px] h-auto" role="img" aria-label={`${nf(calendar.total)} contributions in the last year`}>
+    <div className={className}>
+      <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" role="img" aria-label={`${nf(calendar.total)} contributions in the last year`}>
         {['Mon', 'Wed', 'Fri'].map((d, i) => (
           <text key={d} x={0} y={top + (i * 2 + 1) * (cell + gap) + cell - 2} fontSize="9" fill="rgb(var(--fg) / 0.4)">{d}</text>
         ))}
@@ -53,24 +50,6 @@ function Heatmap({ calendar }) {
   );
 }
 
-function MonthBars({ months }) {
-  const max = Math.max(1, ...months.map((m) => m.count));
-  return (
-    <div className="flex items-end gap-1.5 md:gap-2 h-32" role="img" aria-label="Contributions per month">
-      {months.map((m) => {
-        const mi = Number(m.key.slice(5, 7)) - 1;
-        return (
-          <div key={m.key} className="flex-1 min-w-0 flex flex-col items-center justify-end h-full" title={`${MONTHS[mi]} ${m.key.slice(0, 4)}: ${m.count}`}>
-            <span className="text-[10px] text-white/60 tabular-nums mb-1">{m.count}</span>
-            <span className="w-full rounded-t-md bg-accent/80" style={{ height: `${Math.max(3, Math.round((m.count / max) * 72))}px` }} />
-            <span className="mt-1.5 text-[10px] text-white/60">{MONTHS[mi]}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
 function Languages({ languages }) {
   const top = languages.slice(0, 8);
   const rest = languages.slice(8).reduce((n, l) => n + l.share, 0);
@@ -83,11 +62,11 @@ function Languages({ languages }) {
         ))}
         {rest > 0 && <span style={{ width: `${rest * 100}%`, background: 'rgb(var(--fg) / 0.1)' }} />}
       </div>
-      <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
+      <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(9rem,100%),1fr))] gap-x-5 gap-y-2 text-sm">
         {top.map((l, i) => (
           <li key={l.name} className="flex items-center gap-2.5 min-w-0">
             <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ background: shade(i) }} />
-            <span className="text-white/85 truncate">{l.name}</span>
+            <span className="text-white/85 whitespace-nowrap">{l.name}</span>
             <span className="ml-auto text-white/60 tabular-nums text-xs">{(l.share * 100).toFixed(1)}%</span>
           </li>
         ))}
@@ -97,41 +76,6 @@ function Languages({ languages }) {
 }
 
 /* ─── GitHub block ─── */
-
-const REPO_NAMES = {
-  'neural-void': 'NeuralVoid',
-  adept: 'Adept',
-  'gold-price-forecast-arima-lstm': 'Gold Forecast',
-  'movie-recommendation-system-ml': 'Movie Recommender',
-  'Recurrent-PPO-dPickleBall': 'dPickleBall',
-  'IndoLegal-LLM': 'IndoLegal-LLM',
-  'Face-Mask-Detection': 'Face Mask',
-  'Heart-Disease-Prediction': 'Heart Disease',
-  'Handwritten-Digit-Recognition': 'MNIST Digits',
-  'Hospital-Management-System': 'Hospital System',
-  'Hotel-Management-System-using-C-Programming': 'Hotel System',
-  'nlp-corpus': 'NLP Corpus',
-};
-const repoName = (n) => REPO_NAMES[n] || n;
-
-/* Commits per repository: horizontal bars, longest first */
-function RepoBars({ repos }) {
-  const top = [...repos].sort((a, b) => b.commits - a.commits).slice(0, 8);
-  const max = Math.max(1, top[0]?.commits || 1);
-  return (
-    <ul className="space-y-3" aria-label="Commits per repository">
-      {top.map((r) => (
-        <li key={r.name} className="grid grid-cols-[7.5rem_1fr_2.5rem] items-center gap-3 text-sm" title={`${r.commits} commits`}>
-          <span className="truncate text-white/80">{repoName(r.name)}</span>
-          <span className="h-2 rounded-full bg-white/[0.06] overflow-hidden">
-            <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.max(3, (r.commits / max) * 100)}%` }} />
-          </span>
-          <span className="text-right text-xs tabular-nums text-white/65">{r.commits}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 /* The numbers come from two places. The snapshot (built from git history, shipped with the site) is there at once,
    so the section never waits or goes blank. Live GitHub data replaces it when the browser can reach the API, and the
@@ -166,48 +110,39 @@ function GitHubBlock({ near }) {
 
   const snapCal = useMemo(() => summariseCalendar(SNAPSHOT.days), []);
   const cal = live?.calendar || snapCal;
-  const calLabel = live?.calendar ? 'Contributions' : 'Commits';
   // Live numbers win when they are higher, so a partial or private-repo-blind response never shows less than the build knew
   const commits = Math.max(live?.commits ?? 0, SNAPSHOT.commits);
-  const repoRows = SNAPSHOT.repos.map((r) => ({ ...r, commits: Math.max(live?.repoCommits?.[r.name.toLowerCase()] ?? 0, r.commits) }));
+  const opened = Math.max(live?.pullRequests ?? 0, SNAPSHOT.pullRequests ?? 0);
+  const merged = Math.max(live?.mergedPullRequests ?? 0, SNAPSHOT.mergedPullRequests ?? 0);
   const repoCount = live?.profile?.publicRepos ?? SNAPSHOT.repositories;
-  const languages = live?.languages?.length ? live.languages : SNAPSHOT.languages;
+  // Counted from source files. GitHub's own figure counts the saved output inside notebooks, which swamps real code.
+  const languages = SNAPSHOT.languages.filter((l) => l.name !== 'C#');
   const since = live?.profile?.createdAt ? new Date(live.profile.createdAt).getFullYear() : new Date(SNAPSHOT.firstCommit).getFullYear();
-  const updated = new Date(live?.fetchedAt || SNAPSHOT.generatedAt);
 
   return (
     <div>
-      {/* Bento: a headline tile beside the activity map, then repositories and languages */}
-      <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-12 gap-[var(--gap)]">
-        <div className="md:col-span-4 min-w-0 tile tile-accent flex flex-col justify-between gap-6">
-          <p className="text-sm text-white/80">Commits since {since}</p>
-          <div>
-            <p className="font-display font-semibold text-5xl md:text-6xl text-white tracking-tight leading-none">{nf(commits)}</p>
-            <p className="mt-3 text-sm text-white/85 leading-snug">across {nf(repoCount)} repositories. Longest streak: {cal.longest} days.</p>
-          </div>
+      <div className="git">
+        <div className="tile tile-accent git-stat">
+          <p>Commits</p>
+          <div><strong>{nf(commits)}</strong><span>in {nf(repoCount)} repositories since {since}</span></div>
         </div>
-
-        <div className="md:col-span-8 min-w-0 tile">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-            <h4 className="font-display font-semibold text-white">{calLabel} by day</h4>
-            <p className="text-xs text-white/60">{nice(cal.from)} to {nice(cal.to)}</p>
-          </div>
-          <Heatmap calendar={cal} />
+        <div className="tile git-stat git-merged">
+          <p>Pull requests</p>
+          <div><strong>{nf(merged)}</strong><span>merged, of {nf(opened)} opened</span></div>
         </div>
-
-        <div className="md:col-span-7 min-w-0 tile">
-          <h4 className="font-display font-semibold text-white mb-4">Commits by repository</h4>
-          <RepoBars repos={repoRows} />
+        <div className="tile git-wide git-map">
+          <h4>Contributions by day</h4>
+          {/* A phone shows the last six months, so the squares stay readable without sideways scrolling */}
+          <Heatmap calendar={cal} className="hidden md:block" />
+          <Heatmap calendar={cal} last={26} className="md:hidden" />
         </div>
-        <div className="md:col-span-5 min-w-0 tile">
-          <h4 className="font-display font-semibold text-white mb-4">Languages</h4>
+        <div className="tile git-wide">
+          <h4>Languages</h4>
           <Languages languages={languages} />
         </div>
-
       </div>
 
       <p className="mt-5 text-xs text-white/60 flex flex-wrap items-center gap-x-3">
-        <span>Updated {updated.toLocaleDateString('en-GB', { dateStyle: 'medium' })}</span>
         <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-white/60 hover:text-white">
           github.com/{GITHUB_USER} <ArrowUpRight size={11} />
         </a>

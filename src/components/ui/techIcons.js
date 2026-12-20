@@ -1,5 +1,10 @@
 // Generated from the tool list: brand marks from simple-icons, only the ones used (tree-shaken).
 import {
+  siApachehadoop,
+  siApachespark,
+  siCloudera,
+  siFigma,
+  siWireshark,
   siBlender,
   siC,
   siCloudflareworkers,
@@ -75,8 +80,20 @@ import {
 const glyph = (path) => ({ path });
 const CHART_WEDGES = glyph('M12 12L12 2A10 10 0 0 1 20.19 6.26ZM12 12L18.58 9.61A7 7 0 0 1 17.36 16.5ZM12 12L17.45 19.78A9.5 9.5 0 0 1 7.25 20.23ZM12 12L7.76 16.24A6 6 0 0 1 6.2 10.45ZM12 12L4.64 7.75A8.5 8.5 0 0 1 9.8 3.79Z');
 const SERVER_STACK = glyph('M3 3h18v5H3zM3 9.5h18v5H3zM3 16h18v5H3zM5.5 4.75h2v1.5h-2zM5.5 11.25h2v1.5h-2zM5.5 17.75h2v1.5h-2z');
+const PIG = glyph('M3.2 3.4C5.9 2.6 8 3.5 9.1 5.1A10 10 0 0 1 14.9 5.100C16 3.5 18.1 2.6 20.8 3.400C21.3 6 20.6 8.2 19.3 9.600A8.6 8.6 0 1 1 4.7 9.600C3.4 8.2 2.7 6 3.2 3.400ZM12 11.800C9.2 11.8 7.4 13.2 7.4 15S9.2 18.2 12 18.200S16.6 16.8 16.6 15S14.8 11.8 12 11.800ZM8.4 8.900A1.1 1.1 0 1 0 8.4 11.100A1.1 1.1 0 1 0 8.4 8.900ZM15.6 8.900A1.1 1.1 0 1 0 15.6 11.100A1.1 1.1 0 1 0 15.6 8.900ZM10.4 14A1 1 0 1 1 10.4 16A1 1 0 1 1 10.4 14ZM13.6 14A1 1 0 1 1 13.6 16A1 1 0 1 1 13.6 14Z');
+// The weka is a flightless bird from New Zealand
+const WEKA = glyph('M17.2 3.2A3.4 3.4 0 0 0 13.8 6.4C13.6 8.6 12.4 9.6 10 9.8C6.2 10 3.4 11.2 1.4 14.6C4 14.4 5 14.8 6.2 15.800C7.2 16.7 8.3 17.2 9.6 17.400V20.200H7.800V22H13V20.200H11.400V17.400C15.6 17 18.6 14 18.9 9.800C19 8.9 19.3 8.3 19.8 7.800L23 7.400L20.4 5.600A3.4 3.4 0 0 0 17.2 3.200ZM17.3 5.500A0.9 0.9 0 1 1 17.3 7.300A0.9 0.9 0 1 1 17.3 5.500Z');
+const NETWORK = glyph('M8.5 2h7a1 1 0 0 1 1 1v4.500a1 1 0 0 1-1 1H13V11h6a1 1 0 0 1 1 1v3.500h1a1 1 0 0 1 1 1V21a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-4.500a1 1 0 0 1 1-1h2V13H6v2.500h2a1 1 0 0 1 1 1V21a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4.500a1 1 0 0 1 1-1h1V12a1 1 0 0 1 1-1h6V8.500H8.500a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z');
 
 export const ICONS = {
+  "apache spark": siApachespark,
+  "hadoop mapreduce": siApachehadoop,
+  "figma": siFigma,
+  "weka": WEKA,
+  "apache pig": PIG,
+  "cloudera": siCloudera,
+  "wireshark": siWireshark,
+  "ensp": NETWORK,
   "python": siPython,
   "node.js": siNodedotjs,
   "jupyter": siJupyter,

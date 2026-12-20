@@ -14,7 +14,7 @@ import { GITHUB_USER } from '../data/portfolioData';
 
 const API = 'https://api.github.com';
 const CAL = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`;
-const CACHE_KEY = `dk-github-${GITHUB_USER}-v2`;
+const CACHE_KEY = `dk-github-${GITHUB_USER}-v3`;
 const TTL = 30 * 60 * 1000;
 
 const j = async (url, signal) => {
@@ -115,11 +115,12 @@ export function summariseLanguages(langBytes) {
 /* ─── the fetch ─── */
 
 export async function fetchGitHub(signal) {
-  const [profile, repos, commits, prs, cal] = await Promise.all([
+  const [profile, repos, commits, prs, merged, cal] = await Promise.all([
     safe(j(`${API}/users/${GITHUB_USER}`, signal)),
     safe(j(`${API}/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`, signal)),
     safe(j(`${API}/search/commits?q=author:${GITHUB_USER}&per_page=1`, signal)),
     safe(j(`${API}/search/issues?q=author:${GITHUB_USER}+type:pr&per_page=1`, signal)),
+    safe(j(`${API}/search/issues?q=author:${GITHUB_USER}+type:pr+is:merged&per_page=1`, signal)),
     safe(j(CAL, signal)),
   ]);
 
@@ -178,6 +179,7 @@ export async function fetchGitHub(signal) {
     commits: commits?.total_count ?? null,
     repoCommits,
     pullRequests: prs?.total_count ?? null,
+    mergedPullRequests: merged?.total_count ?? null,
     languages: summariseLanguages(langBytes).map((l) => ({ ...l, repos: langRepos[l.name] })),
     calendar: summariseCalendar(days),
     calendarTotal: cal?.total ? Object.values(cal.total).slice(-1)[0] : null,

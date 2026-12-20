@@ -73,10 +73,10 @@ export const PROJECTS_DATA = [
       { name: 'Career Advisor', desc: 'LangGraph conversational advisor' },
       { name: 'Privacy & Guardrails', desc: 'PII redaction before any model call, hallucination guards, 3-model fallback with a circuit breaker' },
     ],
-    impactMetrics: [
-      { value: "Finalist, Tier 3", label: "Top 80 of 2,000+ teams at PIDI Digdaya x Hackathon 2026" },
-      { value: "Demoed to recruiters", label: "FEKDI x IFSE 2026, JICC Jakarta" },
-      { value: "163 skills", label: "each with a short quiz that proves it" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "Job seekers and employers", label: "one finds the next job, the other finds the right person" },
+      { value: "Skills proven by quiz", label: "a short quiz for each of 163 skills, so a match does not depend on keywords" },
     ],
     workflow: {
       inputs: [
@@ -205,7 +205,7 @@ export const PROJECTS_DATA = [
     year: 'Oct 2026',
     badge: 'HACKATHON BUILD',
     highlight: 'Finalist, top 15 of 245 teams, SDC XMUM Hackathon 2026',
-    rank: { event: 'SDC XMUM Hackathon 2026', result: 'Finalist, top 15 of 245 teams' },
+    rank: { event: 'SDC XMUM Hackathon 2026', result: 'Finalist, top 15' },
     posterAccent: 'from-white/[0.08] to-black/30',
     hasRealUI: true,
     coverImage: '/screenshots/adept/cover.webp',
@@ -276,10 +276,10 @@ export const PROJECTS_DATA = [
       { name: 'Adi assistant', desc: 'Answers from ready-written, checked blocks; an optional language model only chooses between them' },
       { name: 'GitHub Actions CI', desc: 'Lint, Python and web tests, TypeScript, translation parity and contract drift checks, plus browser journeys' },
     ],
-    impactMetrics: [
-      { value: "Top 15 of 245", label: "teams, as a finalist at the SDC XMUM Hackathon 2026" },
-      { value: "104 courses", label: "verified, and 92 of them free" },
-      { value: "48 roles", label: "scored for every person, each with the skills still missing" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "For people and teams", label: "a learning plan for one person, a skill-gap map for a whole team" },
+      { value: "A score you can open", label: "every role match is shown in four parts, with the skills still missing" },
     ],
     workflow: {
       inputs: [
@@ -335,11 +335,8 @@ export const PROJECTS_DATA = [
     type: 'Full-Stack Market Analytics App',
     category: 'Read-Only Portfolio Analyst & Machine Learning',
     role: 'Full-Stack & ML Engineer',
-    team: 'Solo build',
-    isTeam: false,
     year: 'Oct 2026',
     badge: 'NEW BUILD',
-    highlight: 'Solo build, open source',
     posterAccent: 'from-white/[0.08] to-black/30',
     hasRealUI: true,
     coverImage: '/screenshots/radar/home.webp',
@@ -374,7 +371,7 @@ export const PROJECTS_DATA = [
       },
     ],
     synopsis:
-      'A rigorous portfolio analyst for Bitcoin, gold and US stocks: every question answered with evidence, every model proved on days it had not seen, every claim accompanied by its sample size.',
+      'A portfolio analyst for Bitcoin, gold and US stocks. It answers questions with evidence and tests its models on days they had not seen.',
     overview:
       'RADAR connects to a Binance account, explains exactly what each holding is doing, forecasts how far prices could move, and converts a plan of target shares into a precise, actionable list of what to do with spare cash. Every figure on screen carries its sample size and time period. Every model is validated on data it has never seen before. Research that passed its tests is shipped; research that failed is documented and kept honest. The screens shown use a made-up example portfolio.',
     problem:
@@ -394,10 +391,10 @@ export const PROJECTS_DATA = [
       { name: 'FastAPI', desc: 'REST endpoints over stored results, and a WebSocket for live prices' },
       { name: 'React app', desc: 'TanStack Query, with API types generated from the backend\u2019s OpenAPI schema' },
     ],
-    impactMetrics: [
-      { value: "Read-only", label: "it cannot place a trade; a test locks the allowed endpoints" },
-      { value: "35 of 36", label: "loss limits held at their stated rate, on data the model had not seen" },
-      { value: "3 markets", label: "Bitcoin, gold and US stocks" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "Explains every move", label: "why a holding went up or down, and how far it could go next" },
+      { value: "Tested on unseen days", label: "models are checked on prices they were not trained on" },
     ],
     workflow: {
       inputs: [
@@ -464,7 +461,7 @@ export const PROJECTS_DATA = [
     team: '4-person team',
     isTeam: true,
     year: 'May 2026',
-    badge: 'TOP 24 HACKATHON',
+    badge: 'RANKED 24TH',
     highlight: 'Ranked 24th of 100+ teams, UMHackathon 2026',
     rank: { event: 'UMHackathon 2026', result: 'Ranked 24th' },
     posterAccent: 'from-white/[0.08] to-black/30',
@@ -501,7 +498,7 @@ export const PROJECTS_DATA = [
       },
     ],
     synopsis:
-      'Automated corporate expense reimbursement platform that eliminates manual receipt audits, duplicate claims, and policy violations in seconds.',
+      'An expense claim platform where AI agents read receipts, check them against company policy and flag duplicates.',
     overview:
       'Orion transforms corporate expense reconciliation by replacing slow manual receipt reviews with a 6-stage intelligent workflow. Built under 48-hour hackathon constraints and ranking 24th out of 100+ teams, it automatically checks receipts against company policy, detects duplicate submissions, and produces audit-ready financial ledgers.',
     problem:
@@ -521,10 +518,10 @@ export const PROJECTS_DATA = [
       { name: 'Rate Limiter', desc: 'Sliding-window memory rate limiting middleware' },
       { name: 'Ledger Node', desc: 'Immutable structured transaction ledger' },
     ],
-    impactMetrics: [
-      { value: "Ranked 24th", label: "of 100+ teams at UM Hackathon 2026" },
-      { value: "~80% faster", label: "claim processing than manual review" },
-      { value: "Full audit trail", label: "every decision is recorded in the ledger" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "Company expense claims", label: "from a receipt photo to approved, rejected or sent to a manager" },
+      { value: "Six AI agents", label: "each handles one step, with fixed rules checked before AI reasoning" },
     ],
     workflow: {
       inputs: [
@@ -582,11 +579,8 @@ export const PROJECTS_DATA = [
     type: 'Full-Stack Analytics Web App',
     category: 'Behavioral Analytics & Machine Learning SPA',
     role: 'Full-Stack & ML Engineer',
-    team: 'Solo build',
-    isTeam: false,
     year: 'Jan 2026',
     badge: 'RESEARCH BUILD',
-    highlight: 'Solo build',
     posterAccent: 'from-white/[0.08] to-black/30',
     hasRealUI: true,
     coverImage: '/screenshots/neuralvoid/summary-detail.webp',
@@ -614,7 +608,7 @@ export const PROJECTS_DATA = [
       },
     ],
     synopsis:
-      'Full-stack digital wellness analytics platform that detects compulsive app usage and generates structured diagnostic reports with 96% accuracy.',
+      'Upload your watch history and see whether your screen habits look compulsive, with a short report and one change to try.',
     overview:
       'NeuralVoid provides clinicians and end users with objective behavioral analytics. It transforms raw app interaction logs into session velocity, streak entropy, and binge probability metrics via a 25-feature machine learning ensemble (~96% accuracy), visualized through a responsive React dashboard.',
     problem:
@@ -634,9 +628,10 @@ export const PROJECTS_DATA = [
       { name: 'FastAPI Gateway', desc: 'Async endpoints with clinical narrative generator' },
       { name: 'React SPA', desc: 'Hosted on Vercel with Railway API gateway' },
     ],
-    impactMetrics: [
-      { value: "96%", label: "accuracy telling compulsive use from normal use" },
-      { value: "Plain words", label: "a habit level and one change to try, not just charts" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "Made from your history", label: "session length, late nights and how often you switch apps" },
+      { value: "A report in plain words", label: "your habit level, what stands out and what to change" },
     ],
     workflow: {
       inputs: [
@@ -686,11 +681,9 @@ export const PROJECTS_DATA = [
     type: 'Hybrid Search & Retrieval System',
     category: 'Hybrid Document Search & Retrieval',
     role: 'ML & Search Engineer',
-    team: 'Solo build',
-    isTeam: false,
     year: '2026',
     badge: 'BENCHMARK BUILD',
-    highlight: 'Solo build, model published on Hugging Face',
+    highlight: 'Model published on Hugging Face',
     posterAccent: 'from-white/[0.08] to-black/30',
     hasRealUI: true,
     concept: true,
@@ -710,7 +703,7 @@ export const PROJECTS_DATA = [
     synopsis:
       'Ask a question about Indonesian labour law and get an answer that points to the exact article, or a clear fallback when the system is not sure.',
     overview:
-      'Built for legal and HR departments requiring 100% verifiable citations without hallucinations. Combines parent-child document chunking, hybrid search (keyword BM25 + dense vector FAISS), and cross-encoder neural reranking to deliver exact statutory article references.',
+      'Built for legal and HR teams who need to check where an answer comes from. Combines parent-child document chunking, hybrid search (keyword BM25 + dense vector FAISS), and cross-encoder neural reranking to point to the exact article.',
     problem:
       'Generic AI models and search engines frequently hallucinate legal clauses and penalty amounts, exposing enterprises to severe regulatory and compliance penalties.',
     solution:
@@ -727,10 +720,10 @@ export const PROJECTS_DATA = [
       { name: 'Reranker Gate', desc: 'Cross-Encoder reranker with 0.3 confidence threshold' },
       { name: 'Synthesis Layer', desc: 'Verifiable statutory citation generator with exact article references' },
     ],
-    impactMetrics: [
-      { value: "0.92+", label: "retrieval precision after reranking" },
-      { value: "Always cited", label: "every answer points to the exact article" },
-      { value: "Open model", label: "fine-tuned and published on Hugging Face" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "Indonesian labour law", label: "ask in plain language and get the exact article" },
+      { value: "Searches two ways", label: "by keyword and by meaning, then a second model picks the best match" },
     ],
     workflow: {
       inputs: [
@@ -776,8 +769,8 @@ export const PROJECTS_DATA = [
     isTeam: true,
     year: 'Oct 2025',
     badge: 'RL BUILD',
-    highlight: '3rd place, AI category, XMUM AI Competition',
-    rank: { event: 'XMUM AI Competition', result: '3rd place' },
+    highlight: '3rd place, AI category, DPickleball AI Tournament',
+    rank: { event: 'DPickleball AI Tournament', result: '3rd place' },
     posterAccent: 'from-white/[0.08] to-black/30',
     hasRealUI: true,
     coverImage: '/screenshots/dpickleball/cover.webp',
@@ -802,10 +795,10 @@ export const PROJECTS_DATA = [
       { name: 'League self-play', desc: 'Opponents are sampled from past versions of the agent' },
       { name: 'Deploy', desc: 'Weights pushed to the Hugging Face Hub' },
     ],
-    impactMetrics: [
-      { value: "3rd place", label: "AI category, XMUM AI Competition" },
-      { value: "One player", label: "a single policy plays the left and the right side" },
-      { value: "Self-taught", label: "learned only by playing older versions of itself" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "Learns from pixels", label: "it sees the court as a small grayscale image" },
+      { value: "Plays both sides", label: "one policy, trained against older versions of itself" },
     ],
     workflow: {
       inputs: [
@@ -840,11 +833,8 @@ export const PROJECTS_DATA = [
     type: 'Time-Series Research',
     category: 'ARIMA vs XGBoost vs LSTM',
     role: 'ML engineer',
-    team: 'Solo build',
-    isTeam: false,
     year: '2026',
     badge: 'RESEARCH BUILD',
-    highlight: 'Solo build, tested with a significance test',
     posterAccent: 'from-white/[0.08] to-black/30',
     hasRealUI: true,
     coverImage: '/screenshots/gold/cover.webp',
@@ -880,10 +870,10 @@ export const PROJECTS_DATA = [
       { name: 'Evaluate', desc: 'RMSE, MAE, MAPE, direction accuracy and the Diebold-Mariano test' },
       { name: 'Choose', desc: 'Pick on validation, report once on test' },
     ],
-    impactMetrics: [
-      { value: "No clear winner", label: "no model beat a plain guess with statistical significance" },
-      { value: "284 days", label: "of one-day-ahead forecasts on data the models had not seen" },
-      { value: "1.2% error", label: "average miss of the best model" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "Four models compared", label: "a plain guess, ARIMA, XGBoost and an LSTM on the same days" },
+      { value: "A fair final test", label: "a significance test decides if any model beats the plain guess" },
     ],
     workflow: {
       inputs: [
@@ -915,11 +905,8 @@ export const PROJECTS_DATA = [
     type: 'Recommendation System',
     category: 'Content-Based and Collaborative Filtering',
     role: 'ML engineer',
-    team: 'Solo build',
-    isTeam: false,
     year: '2026',
     badge: 'ML BUILD',
-    highlight: 'Solo build, 36 tests passing',
     posterAccent: 'from-white/[0.08] to-black/30',
     hasRealUI: true,
     coverImage: '/screenshots/movie/cover.webp',
@@ -955,10 +942,10 @@ export const PROJECTS_DATA = [
       { name: 'Evaluate', desc: 'Top-10 precision, recall, NDCG and coverage, plus RMSE' },
       { name: 'Run', desc: 'One command: python -m src.pipeline' },
     ],
-    impactMetrics: [
-      { value: "+31.5%", label: "better top-10 ranking than \"most popular\"" },
-      { value: "+58.2%", label: "more of the movies a user liked were found" },
-      { value: "602 users", label: "held out for the test" },
+    // What it is for, then what makes it special
+    points: [
+      { value: "Three ways to suggest", label: "similar movies, predicted ratings and a ranked top 10" },
+      { value: "31.5% better ranking", label: "than simply showing the most popular movies" },
     ],
     workflow: {
       inputs: [
@@ -1007,15 +994,10 @@ export const EDUCATION = {
 
 // About section, written to complement the CV, not repeat it
 export const ABOUT = {
-  heading: "Hi, I'm David.",
-  intro: [
-    'I study AI at Xiamen University Malaysia.',
-    'I build the backend and AI side of products, and in team projects I usually end up owning the backend.',
-  ],
   facts: [
-    { label: 'Studying', value: 'BEng (Hons) Artificial Intelligence' },
-    { label: 'Focus', value: 'Backend, AI agents and machine learning' },
-    { label: 'Looking for', value: 'Internships and remote part-time work' },
+    { label: 'Studying', value: 'BEng (Hons) Artificial Intelligence at Xiamen University Malaysia, GPA\u00a03.84\u00a0of\u00a04.00' },
+    { label: 'Focus', value: 'AI agents and machine learning' },
+    { label: 'In a team', value: 'Full stack and AI' },
   ],
   focus: [
     {
@@ -1059,7 +1041,7 @@ export const DIGDAYA = {
     { src: DIGDAYA_DIR + 'expo-hall.webp', w: 1800, h: 1200, caption: 'Digitalent Expo 2026, finalists and attendees' },
     { src: DIGDAYA_DIR + 'demo-tablet.webp', w: 1800, h: 1200, caption: 'Demoing KerjaCerdas on the booth tablet' },
     { src: DIGDAYA_DIR + 'booth-sign.webp', w: 1350, h: 1800, caption: 'The Digdaya x Hackathon booth' },
-    { src: DIGDAYA_DIR + 'team-group.webp', w: 1800, h: 1200, caption: 'The team with fellow finalists' },
+    { src: DIGDAYA_DIR + 'team-group.webp', w: 1800, h: 1200, caption: 'The team with our mentor' },
     { src: DIGDAYA_DIR + 'visitors-talk.webp', w: 1800, h: 1013, caption: 'Talking through the platform with visitors' },
     { src: DIGDAYA_DIR + 'tier-announcement.webp', w: 1013, h: 1800, caption: 'Results announced by tier' },
     { src: DIGDAYA_DIR + 'visitors-booth.webp', w: 1800, h: 1013, caption: 'Visitors at the booth' },
@@ -1078,16 +1060,6 @@ const CERT = '/media/certificates/';
 export const ACHIEVEMENTS = [
   {
     year: '2026',
-    date: '2026',
-    result: 'Finalist, top 15 of 245 teams',
-    title: 'SDC XMUM Hackathon 2026',
-    organizer: 'Xiamen University Malaysia, Domain 1: The Aiversecity Future-Ready Workforce',
-    detail: 'Adept, a career and reskilling guide that matches skills to roles and builds a learning plan. One of 15 finalists from 245 teams, 221 projects and 941 participants from 52+ universities. I led team Pecel Lele.',
-    projectId: 'adept',
-    feature: 'sdc',
-  },
-  {
-    year: '2026',
     date: 'Sep 2026',
     result: 'Finalist, Tier 3 Award',
     title: 'PIDI Digdaya x Hackathon 2026',
@@ -1095,6 +1067,16 @@ export const ACHIEVEMENTS = [
     detail: 'Top 80 of more than 2,000 teams with KerjaCerdas. Mentoring and offtaker sessions online, then a booth demo at FEKDI x IFSE 2026 at JICC Jakarta.',
     projectId: 'kerjacerdas',
     feature: 'digdaya',
+  },
+  {
+    year: '2026',
+    date: '2026',
+    result: 'Finalist, top 15 of 245 teams',
+    title: 'SDC XMUM Hackathon 2026',
+    organizer: 'Xiamen University Malaysia, Domain 1: The Aiversecity Future-Ready Workforce',
+    detail: 'Adept, a career and reskilling guide that matches skills to roles and builds a learning plan. One of 15 finalists from 245 teams, 221 projects and 941 participants from 52+ universities. I led team Pecel Lele.',
+    projectId: 'adept',
+    feature: 'sdc',
   },
   {
     year: '2026',
@@ -1108,7 +1090,7 @@ export const ACHIEVEMENTS = [
   {
     year: '2026',
     date: 'Apr 2026',
-    result: 'Top 24 of 100+ teams',
+    result: 'Ranked 24th of 100+ teams',
     title: 'UMHackathon 2026',
     organizer: 'Universiti Malaya',
     detail: "Built Orion with team One Hit Wonder in the 'AI Systems & Agentic Workflow Automation' domain. The judges called out the multi-agent architecture and the mix of deterministic policy checks with LLM reasoning.",
@@ -1120,17 +1102,18 @@ export const ACHIEVEMENTS = [
     date: 'Oct 2025',
     result: '3rd place, AI category',
     title: 'DPickleball AI Tournament',
-    organizer: 'Unity ML-Agents',
+    organizer: 'XMUM AI Club (Leap)',
     detail: 'Led development on a team of three: the Unity physics environment, reward shaping and PPO multi-agent training.',
     feature: 'dpickleball',
   },
   {
     year: '2025',
     date: 'Sep 2024 to Sep 2025',
-    result: "Dean's List",
-    title: 'Three consecutive semesters',
+    result: 'Three semesters',
+    title: "Dean's List",
+    badge: "Dean's List",
     organizer: EDUCATION.school,
-    detail: 'GPA 3.84 out of 4.00, top 16% of the AI & Robotics cohort.',
+    detail: 'Awarded for the Sep 2024, Apr 2025 and Sep 2025 semesters.',
     proofs: DEANS_LIST.map((d) => ({ label: d.label, src: d.src, caption: `Dean's List certificate, ${d.label}` })),
   },
   {
@@ -1150,12 +1133,8 @@ export const ACHIEVEMENTS = [
     date: 'Mar 2023',
     result: 'Gold medal, Physics',
     title: 'ONSK 2023',
-    organizer: 'Olimpiade Nasional Sains dan Kedokteran · Braindicator',
+    organizer: 'Olimpiade Nasional Sains dan Kedokteran, Braindicator',
     detail: 'Gold medal in the physics category of the National Science and Medicine Olympiad, a national-level competition for high school students.',
-    proofs: [
-      { label: 'Result', src: CERT + 'onsk-gold.webp', caption: 'ONSK 2023 Physics result: gold medal' },
-      { label: 'Certificate', src: CERT + 'onsk-certificate.webp', caption: 'ONSK 2023 certificate' },
-    ],
   },
   {
     year: '2023',
@@ -1173,7 +1152,7 @@ const DP = '/media/dpickleball-web/';
 export const OMNIQC = {
   id: 'omni-qc',
   date: 'Jun 2026',
-  organizer: 'SEA-CICSIC 2026 · China-ASEAN Innovation Competition',
+  organizer: 'SEA-CICSIC 2026, China-ASEAN Innovation Competition',
   title: 'Omni-QC',
   stats: [
     { text: 'Silver', label: 'award, undergraduate division' },
@@ -1201,7 +1180,7 @@ export const OMNIQC = {
 export const DPICKLEBALL = {
   id: 'dpickleball',
   date: 'Oct 2025',
-  organizer: 'DPickleball AI Tournament · Unity ML-Agents',
+  organizer: 'DPickleball AI Tournament, XMUM AI Club (Leap)',
   title: 'Teaching an agent to play pickleball',
   stats: [
     { text: '3rd', label: 'place, AI category' },
@@ -1209,7 +1188,7 @@ export const DPICKLEBALL = {
     { text: 'PPO', label: 'multi-agent training' },
   ],
   summary:
-    'Reinforcement learning for a competition: I led development on a team of three. I built the Unity 3D physics environment, the reward shaping and the PPO multi-agent training loops, and our agent finished third overall.',
+    'Reinforcement learning for a competition: I led development on a team of three. I built the Unity 3D physics environment, the reward shaping and the PPO multi-agent training loops, and our agent finished third in the AI category.',
   links: [],
   lead: { src: DP + 'trophy.webp', w: 1800, h: 1199, caption: 'Third place, AI category' },
   photos: [
@@ -1222,9 +1201,9 @@ const SDC_DIR = '/media/sdc/';
 export const SDC = {
   id: 'sdc',
   thumb: SDC_DIR + 'hallway.webp',
-  lead: { src: SDC_DIR + 'finals-pitch.webp', w: 1800, h: 1200, caption: 'Pitching Adept in the finals' },
+  lead: { src: SDC_DIR + 'mentoring.webp', w: 1800, h: 1200, caption: 'Presenting Adept at a mentoring session' },
   photos: [
-    { src: SDC_DIR + 'hallway.webp', w: 1800, h: 1200, caption: 'Checking the build before the pitch' },
+    { src: SDC_DIR + 'hallway.webp', w: 1800, h: 1200, caption: 'The team in the hallway' },
     { src: SDC_DIR + 'auditorium.webp', w: 1800, h: 1200, caption: 'The team in the auditorium' },
   ],
 };

@@ -22,12 +22,12 @@ A portfolio built with **React**, **Framer Motion** and **Tailwind CSS**. Everyt
 - 🃏 **Hero**: a fanned hand of five project cards that closes as you scroll.
 - 📚 **Projects**: the main five stack up as you scroll; the others are rows with drawn pictures, and earlier work is a plain list.
 - 📑 **Case studies**: every project opens a full-screen write-up (`#project=<id>`) with real screens, demo videos, a workflow diagram and the decisions behind it. The back button closes it and returns to where you were.
-- 📸 **Photos**: one pile per competition; press a pile to spread it out.
-- 🏆 **Awards**: each result has a badge (seal, medal or shield), and each row opens to details, photos and certificates.
-- 🧰 **Tools**: every tool found in the project repos, grouped by layer, with the repos that use it (`TECH_STACK`).
-- 📊 **GitHub activity**: `scripts/snapshot-github.py` builds `src/data/githubSnapshot.json` from local clones. The section shows it instantly and upgrades to live GitHub data when the API answers.
+- 🏆 **Awards**: the main result leads with its photos, school awards sit behind More. Each result has a badge (seal, medal or shield), and each row opens to details, photos and certificates.
+- 🧰 **Tools**: stickers on a laptop lid (`Laptop.jsx`, data in `src/data/techStack.js`); press one to see where it was used, or drag it with a mouse.
+- 📊 **GitHub activity**: commits, merged pull requests, a contribution map and languages. `scripts/snapshot-github.py` builds `src/data/githubSnapshot.json` from local clones, and `scripts/snapshot-github-public.mjs` refreshes the public numbers. The section shows it instantly and upgrades to live GitHub data when the API answers.
 - 📬 **Contact**: a message form backed by a **Cloudflare Worker + KV** counter and **Web3Forms** email dispatch.
 - 🎨 **Look**: light mode only, with a logo, icons and badges drawn for the site. Colours are CSS variables that Tailwind reads.
+- 🖱 **Hover and touch**: cards make room, drawn pictures play a small scene, and on phones they play when a row reaches the middle of the screen.
 - 🎞 **Motion**: sections ease in and out with CSS scroll-driven animations. Browsers without them, and visitors who ask for reduced motion, get the page without that movement.
 
 ---
@@ -75,16 +75,16 @@ portfolio-website/
     ├── App.jsx                 # Smooth scroll and case study state
     ├── site.css                # Home page styles and scroll animations
     ├── index.css               # Tokens and shared styles
-    ├── data/                   # Projects, awards, photos, tools, GitHub snapshot
+    ├── data/                   # Projects, awards, tools, GitHub snapshot
     ├── utils/                  # Hash routes, image helpers, GitHub API, nav sections
     └── components/
-        ├── Hero.jsx                # Headline and the hand of cards
+        ├── Hero.jsx                # My name, one line and the hand of cards
         ├── Projects.jsx            # Pile, rows and list
         ├── Below.jsx               # Everything after Projects, loaded later
         ├── About.jsx
-        ├── PhotoPiles.jsx
         ├── AwardsSection.jsx
-        ├── ToolShelf.jsx
+        ├── Laptop.jsx             # Tools as stickers on a laptop lid
+        ├── More.jsx               # Closed part of a list
         ├── ActivitySection.jsx     # GitHub activity
         ├── ScopeInquiryDrawer.jsx  # Contact links and message form
         ├── ProjectDetailModal.jsx  # Full-screen case study
@@ -119,19 +119,19 @@ The web copies in `static/media/demos/` are 720p re-encodes of the renders. Rend
 
 ## 💻 Featured Systems & Case Studies
 
-1. **[KerjaCerdas](https://github.com/LouSens/KerjaCerdas.git)** (*Backend & AI · 2026*)
+1. **[KerjaCerdas](https://github.com/LouSens/KerjaCerdas.git)** (*Backend & AI, 2026*)
    - AI talent-matching platform that ranks candidates on skills they can prove.
    - Proof-weighted four-factor ranking over `pgvector` embeddings, skill-gap analysis with course recommendations, a LangGraph career advisor, and Gemini CV parsing with PII redaction. Finalist and Tier 3 Award at PIDI Digdaya x Hackathon 2026.
 
-2. **[Orion](https://github.com/LouSens/orion.git)** (*Tech Lead & Backend Architect · 2026*)
+2. **[Orion](https://github.com/LouSens/orion.git)** (*Tech Lead & Backend Architect, 2026*)
    - AI expense reimbursement automation.
-   - Six-agent LangGraph workflow, deterministic policy evaluation with duplicate detection, rate limiting, and 85% test coverage. Top 24 of 100+ teams at UMHackathon 2026.
+   - Six-agent LangGraph workflow, deterministic policy evaluation with duplicate detection, rate limiting, and 85% test coverage. Ranked 24th of 100+ teams at UMHackathon 2026.
 
-3. **[NeuralVoid](https://github.com/LouSens/neural-void.git)** (*Full-Stack & ML Engineer · Jan 2026*)
+3. **[NeuralVoid](https://github.com/LouSens/neural-void.git)** (*Full-Stack & ML Engineer, Jan 2026*)
    - TikTok habit analytics written for non-technical people.
    - A 25-feature pipeline feeding an XGBoost, Random Forest and Logistic Regression ensemble (~96% accuracy), shown as plain-language numbers, a habit level, and a plan with the hours each change would give back.
 
-4. **[Indonesian Legal RAG](https://huggingface.co/HuangYiYang/Llama-3-8B-Indonesian-Legal)** (*ML & Search Engineer · 2026*)
+4. **[Indonesian Legal RAG](https://huggingface.co/HuangYiYang/Llama-3-8B-Indonesian-Legal)** (*ML & Search Engineer, 2026*)
    - Hybrid statutory search and retrieval.
    - BM25 plus dense retrieval with HyDE, cross-encoder reranking and exact article citations; model published on Hugging Face.
 
@@ -143,8 +143,8 @@ Also on GitHub, not shown on the site: **[Startup EMP](https://github.com/nerdyl
 
 - 🏅 **Finalist, Tier 3 Award: PIDI Digdaya x Hackathon 2026** (*Sep 2026*): Bank Indonesia. Top 80 of more than 2,000 teams with KerjaCerdas.
 - 🥈 **Silver Award: SEA-CICSIC 2026** (*Jun 2026*): China-ASEAN Innovation Competition (Omni-QC).
-- 🏅 **Top 24 of 100+ teams: UMHackathon 2026** (*Apr 2026*): Universiti Malaya, with Orion.
-- 🥉 **3rd Place: DPickleball AI Tournament** (*Oct 2025*): Unity ML-Agents reinforcement learning agent (PPO).
+- 🏅 **Ranked 24th of 100+ teams: UMHackathon 2026** (*Apr 2026*): Universiti Malaya, with Orion.
+- 🥉 **3rd Place: DPickleball AI Tournament** (*Oct 2025*): run by XMUM AI Club (Leap), with a reinforcement learning agent (PPO).
 - 🌟 **Top 20% Globally: International Quant Championship** (*Apr 2025*): WorldQuant, Stage 1; Bronze level in the WorldQuant Challenge.
 - 🎓 **Dean's List, three consecutive semesters**: Xiamen University Malaysia (top 16% of cohort, 3.84 / 4.00 GPA).
 - 🥇 **Gold medal, Physics: ONSK 2023**: Olimpiade Nasional Sains dan Kedokteran.

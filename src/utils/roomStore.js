@@ -21,7 +21,6 @@ export const useActiveRoom = () => useSyncExternalStore(subscribe, () => active,
 export const NAV_SECTIONS = [
   { id: 'work', label: 'Projects', rooms: ['work'] },
   { id: 'about', label: 'About', rooms: ['about'] },
-  { id: 'moments', label: 'Photos', rooms: ['moments'] },
   { id: 'awards', label: 'Awards', rooms: ['awards'] },
   { id: 'stack', label: 'Tools', rooms: ['stack', 'github'] },
   { id: 'inquire', label: 'Contact', rooms: ['inquire'] },
