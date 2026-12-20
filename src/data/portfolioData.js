@@ -1139,7 +1139,7 @@ export const ACHIEVEMENTS = [
   {
     year: '2023',
     date: '2023',
-    result: 'Top 13, Physics',
+    result: 'Ranked 13th, Physics',
     title: 'OSN, provincial round',
     organizer: 'Olimpiade Sains Nasional',
     detail: "Ranked 13th in physics at the provincial round of Indonesia's national science olympiad.",

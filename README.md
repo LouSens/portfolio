@@ -148,7 +148,7 @@ Also on GitHub, not shown on the site: **[Startup EMP](https://github.com/nerdyl
 - 🌟 **Top 20% Globally: International Quant Championship** (*Apr 2025*): WorldQuant, Stage 1; Bronze level in the WorldQuant Challenge.
 - 🎓 **Dean's List, three consecutive semesters**: Xiamen University Malaysia (top 16% of cohort, 3.84 / 4.00 GPA).
 - 🥇 **Gold medal, Physics: ONSK 2023**: Olimpiade Nasional Sains dan Kedokteran.
-- 🏅 **Top 13, Physics: OSN provincial round** (*2023*).
+- 🏅 **Ranked 13th, Physics: OSN provincial round** (*2023*).
 
 ---
 

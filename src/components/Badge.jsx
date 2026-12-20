@@ -14,7 +14,7 @@ const BADGES = [
   [/dean/i, { shape: 'shield', tone: 'lilac', top: 'DEAN’S', big: 'LIST' }],
   [/20%/, { shape: 'seal', tone: 'blue', top: 'TOP', big: '20%' }],
   [/gold/i, { shape: 'medal', tone: 'gold', star: true }],
-  [/top 13/i, { shape: 'seal', tone: 'lilac', top: 'TOP', big: '13' }],
+  [/13th/, { shape: 'seal', tone: 'lilac', top: 'RANK', big: '13' }],
 ];
 export const badgeFor = (result) => BADGES.find(([re]) => re.test(result || ''))?.[1];
 
