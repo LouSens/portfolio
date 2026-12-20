@@ -8,8 +8,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                display: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                sans: ['Parkinsans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                display: ['Parkinsans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                 mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
             },
             colors: {

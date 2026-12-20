@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react';
-import { motion, useScroll, PresenceContext } from 'framer-motion';
+import { PresenceContext } from 'framer-motion';
 import Lenis from 'lenis';
 
 // Modular Components
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Footer from './components/Footer';
-import CursorGlow from './components/CursorGlow';
 
 import { PROJECTS_DATA } from './data/portfolioData';
 import { HOME, PAGES, parseRoute, routeUrl, takePendingSection } from './utils/route';
@@ -20,22 +19,6 @@ const IS_PHONE = typeof window !== 'undefined' && window.matchMedia('(max-width:
 // On a phone's first load, entrance animations are skipped: content that waits on a JS animation
 // stays invisible for as long as the phone is busy, which reads as a black page.
 const NO_INTRO = { id: 'no-intro', isPresent: true, initial: false, register: () => () => {}, onExitComplete: () => {} };
-
-/* ═══════════════════════════════════════
-   SCROLL PROGRESS BAR
-   ═══════════════════════════════════════ */
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  return (
-    <motion.div
-      className="fixed top-0 left-0 right-0 h-[2px] z-[200] origin-left"
-      style={{
-        scaleX: scrollYProgress,
-        background: 'linear-gradient(90deg, #FF5A36, #FF8C69)',
-      }}
-    />
-  );
-}
 
 /* ═══════════════════════════════════════
    MAIN APP
@@ -191,9 +174,6 @@ export default function App() {
   return (
     // overflow-x-clip (not hidden): hidden would make this a scroll container and break the sticky galleries.
     <div id="top" className="relative min-h-screen bg-canvas text-white font-sans selection:bg-accent/30 selection:text-white overflow-x-clip">
-      <ScrollProgress />
-      <CursorGlow />
-      <div className="fixed inset-0 z-0 pointer-events-none bg-dots" aria-hidden="true" />
 
       {/* Navigation */}
       <Navbar route={route} />

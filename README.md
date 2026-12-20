@@ -6,7 +6,6 @@
 
 [![React](https://img.shields.io/badge/React-18-20232A?logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.183-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![Framer Motion](https://img.shields.io/badge/Framer%20Motion-12-0055FF?logo=framer&logoColor=white)](https://motion.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-KV-F38020?logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com/)
@@ -14,28 +13,22 @@
 
 </div>
 
-A portfolio built with **React**, **Three.js**, **Framer Motion** and **Tailwind CSS**. The home page carries the highlights; dedicated pages go deeper on projects, awards and contact, and each project opens into a full case study.
+A portfolio built with **React**, **Framer Motion** and **Tailwind CSS**. Everything is on one page built around piles of cards you open, and each project opens into a full case study.
 
 ---
 
 ## ✨ What is on the site
 
-- 📜 **One calm vertical scroll**: no 3D, nothing pinned, nothing that takes over the scroll. Sideways movement happens only inside rows you drag or swipe (Embla Carousel): the Netflix-style project rows, the project KPI cards and the photo film strip.
-- 🎬 **Projects like a streaming service**: a featured billboard (Adept, with its demo playing, shown whole), then rows of posters by theme. Each project has outcome metrics (they vary per project and need not be numbers) and a workflow diagram with one or more inputs and outputs (`Workflow.jsx`).
-- 🧱 **Tech stack on isometric tiles**: pick a layer, and each tool is a small isometric slab with its brand icon lying on top.
-- 🧭 **One navbar**: always visible, every link scrolls to a section, the current section is highlighted. Dark mode is an on/off switch that changes the theme with a circular reveal from the switch (View Transitions API, with a fade fallback). The resume button confirms the click, and the hero links straight to GitHub, LinkedIn and email.
-- 🌗 **Light and dark mode**: a toggle in the navbar, saved in `localStorage`, applied before first paint. Colours are CSS variables (`--fg`, `--bg-rgb`, `--panel-rgb`, `--accent-rgb`) that Tailwind's `white`, `panel`, `canvas` and `accent` read.
-- 📸 **GitHub snapshot**: `scripts/snapshot-github.py` builds `src/data/githubSnapshot.json` from the git history of local clones (commits by author email, daily counts, per-repo totals, language share). The Numbers section shows it instantly and upgrades to live GitHub data when the API answers.
-- 📊 **Numbers**: overall results, a KPI row per project, and live GitHub metrics (commits, pull requests, stars, contribution heatmap, streaks, monthly activity, languages by code size, recent repositories, badges). Fetched in the browser, cached 6 hours (`src/utils/github.js`).
-- 🧰 **Full tech list**: every tool found in the manifests of all public repos, grouped by layer, with the repos that use it (`TECH_STACK` in `src/data/portfolioData.js`).
-- 🧱 **Each project** shows its numbers, its stack and how it works from input to output.
-- 📄 **Dedicated pages**: Projects, Awards and Contact each have their own page (`/#/projects`, `/#/awards`, `/#/contact`), reachable from the navbar and the mobile menu. Pages live behind the hash, so they work on any static host without server rewrites.
-- 🎬 **App demos that play in place**: on the Projects page, each card plays a short silent walkthrough of the real app while it is on screen, and pauses when it scrolls away.
-- 🎞 **A film with sound**: the RADAR case study carries the 32-second film made for the app (built in Remotion in the RADAR repo, `demo-video/`); its card plays the same film silently.
-- 📑 **Case studies**: every project opens a full-screen write-up (`#project=<id>`) with real screens, how it is built, what I built, and the decisions behind it. The back button closes it and returns to where you were.
-- 🏆 **Achievements timeline**: every competition and academic result in date order on the Awards page, each with its certificate one tap away, followed by the featured awards with photos, slides and a clip.
+- 🃏 **Hero**: a fanned hand of five project cards that closes as you scroll.
+- 📚 **Projects**: the main five stack up as you scroll; the others are rows with drawn pictures, and earlier work is a plain list.
+- 📑 **Case studies**: every project opens a full-screen write-up (`#project=<id>`) with real screens, demo videos, a workflow diagram and the decisions behind it. The back button closes it and returns to where you were.
+- 📸 **Photos**: one pile per competition; press a pile to spread it out.
+- 🏆 **Awards**: each result has a badge (seal, medal or shield), and each row opens to details, photos and certificates.
+- 🧰 **Tools**: every tool found in the project repos, grouped by layer, with the repos that use it (`TECH_STACK`).
+- 📊 **GitHub activity**: `scripts/snapshot-github.py` builds `src/data/githubSnapshot.json` from local clones. The section shows it instantly and upgrades to live GitHub data when the API answers.
 - 📬 **Contact**: a message form backed by a **Cloudflare Worker + KV** counter and **Web3Forms** email dispatch.
-- 🌌 **Motion**: a WebGL particle field behind the hero (desktop only), **Lenis** smooth scrolling, a scroll progress bar and a floating navbar that hides on scroll-down. Phones skip the heavy effects.
+- 🎨 **Look**: light mode only, with a logo, icons and badges drawn for the site. Colours are CSS variables that Tailwind reads.
+- 🎞 **Motion**: sections ease in and out with CSS scroll-driven animations. Browsers without them, and visitors who ask for reduced motion, get the page without that movement.
 
 ---
 
@@ -45,13 +38,12 @@ A portfolio built with **React**, **Three.js**, **Framer Motion** and **Tailwind
 | :--- | :--- | :--- |
 | **Frontend Framework** | React 18 & Vite 5 | Components and fast builds |
 | **Styling** | Tailwind CSS 3 & plain CSS | Layout, glass surfaces and shared tokens |
-| **Carousels** | Embla Carousel | Draggable rows and the film strip |
-| **Animation** | Framer Motion & Lenis | Entrance motion, transitions and smooth scroll |
-| **Routing** | A small hash router (`src/utils/route.js`) | Pages without a router dependency or server rewrites |
+| **Animation** | Framer Motion & Lenis | Card and photo transitions, smooth scroll |
+| **Routing** | A small hash router (`src/utils/route.js`) | Links without a router dependency or server rewrites |
 | **Serverless Backend** | Cloudflare Workers & KV | Inquiry counter and API endpoint |
 | **Email Dispatch** | Web3Forms API | Contact form notifications |
 | **Demo Videos** | HyperFrames, Playwright | Walkthroughs rendered from real captures of each app |
-| **Typography** | Inter & JetBrains Mono | Text and code |
+| **Typography** | Parkinsans | All text |
 
 ---
 
@@ -77,37 +69,34 @@ portfolio-website/
 │   ├── orion-demo/             # Same, plus the script that captures the running app
 │   ├── neuralvoid-demo/
 │   └── neuralvoid-demo-sample/ # Made-up watch history and capture scripts
+├── originals/                  # Full-size sources that are not published
 └── src/
     ├── main.jsx
-    ├── App.jsx                 # Page switching, smooth scroll, case study state
-    ├── index.css               # Tokens, glass utilities, animations
-    ├── data/
-    │   └── portfolioData.js    # Projects, awards, achievements timeline, education
-    ├── utils/
-    │   ├── route.js            # Hash routes for the dedicated pages
-    │   └── img.js              # Small-image helpers
+    ├── App.jsx                 # Smooth scroll and case study state
+    ├── site.css                # Home page styles and scroll animations
+    ├── index.css               # Tokens and shared styles
+    ├── data/                   # Projects, awards, photos, tools, GitHub snapshot
+    ├── utils/                  # Hash routes, image helpers, GitHub API, nav sections
     └── components/
-        ├── Navbar.jsx              # Floating navbar and mobile menu
-        ├── SectionNav.jsx          # Side dots on the home page
-        ├── Hero.jsx
-        ├── Marquee.jsx             # Tool strip
+        ├── Hero.jsx                # Headline and the hand of cards
+        ├── Projects.jsx            # Pile, rows and list
+        ├── Below.jsx               # Everything after Projects, loaded later
         ├── About.jsx
-        ├── NetflixProjectsHub.jsx  # Home page project carousel
-        ├── ProjectsPage.jsx        # Projects page: cards with autoplaying demos
-        ├── ProjectDetailModal.jsx  # Full-screen case study
-        ├── CredentialsSection.jsx  # Awards: timeline, featured awards, academics
+        ├── PhotoPiles.jsx
+        ├── AwardsSection.jsx
+        ├── ToolShelf.jsx
+        ├── ActivitySection.jsx     # GitHub activity
         ├── ScopeInquiryDrawer.jsx  # Contact links and message form
-        ├── PageNav.jsx             # "Back to home" and "Next" at the foot of a page
-        ├── Lightbox.jsx            # Image viewer
-        ├── ParticleCanvas.jsx      # WebGL background
-        └── Footer.jsx
+        ├── ProjectDetailModal.jsx  # Full-screen case study
+        ├── Logo.jsx, Icons.jsx, Badge.jsx, Art.jsx  # Drawn assets
+        └── Navbar.jsx, Footer.jsx, Lightbox.jsx, PillRow.jsx
 ```
 
 ---
 
 ## 🎬 Demo videos
 
-The walkthroughs on the Projects page are silent, captioned videos of about 26 to 31 seconds, built with [HyperFrames](https://hyperframes.heygen.com/) from captures of each app:
+The walkthroughs in the case studies are silent, captioned videos of about 26 to 31 seconds, built with [HyperFrames](https://hyperframes.heygen.com/) from captures of each app:
 
 | Project | Source of the screens |
 |---|---|

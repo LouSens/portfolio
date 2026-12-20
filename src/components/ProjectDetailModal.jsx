@@ -97,7 +97,7 @@ function Scene({ id, index, label, title, children, className = '' }) {
     >
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 md:px-8">
         <SectionLabel label={label} />
-        <h3 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-[1.1] mb-7 md:mb-10 max-w-3xl">
+        <h3 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-[1.1] mb-7 md:mb-10 max-w-3xl">
           {title}
         </h3>
       </div>
@@ -391,7 +391,7 @@ function ProofScoreDemo() {
 
       <Tilt max={4} className="rounded-2xl border border-white/[0.12] bg-white/[0.02] p-6 sm:p-8">
         <p className="text-sm text-white/45">Match score</p>
-        <p className="font-display font-extrabold text-6xl sm:text-7xl text-white tabular-nums leading-none mt-2">
+        <p className="font-display font-semibold text-6xl sm:text-7xl text-white tabular-nums leading-none mt-2">
           {Math.round(shown * 100)}
           <span className="text-3xl text-white/40">%</span>
         </p>
@@ -505,7 +505,7 @@ function HeroVisual({ project }) {
   if (!project.heroImage) return null;
   return (
     <div style={{ animationDelay: '0.5s' }} className="cs-fade-up lg:col-span-5 min-w-0">
-      <div className="rounded-xl overflow-hidden border border-white/[0.14] bg-panel shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+      <div className="rounded-3xl overflow-hidden bg-panel shadow-[0_30px_70px_-30px_rgba(14,42,43,0.5)]">
         <img src={project.heroImage} srcSet={srcSet(project.heroImage, 1600)} sizes="(max-width: 1024px) 100vw, 440px" alt={`${project.title} interface`} className="block w-full h-auto" />
       </div>
       {project.concept && <p className="mt-3 text-xs text-white/40">Concept design with sample data, not a screenshot of the deployed app.</p>}
@@ -589,7 +589,7 @@ export default function ProjectDetailModal({ project, projects, onClose, onSelec
     });
   };
 
-  const linkBtn = 'inline-flex items-center gap-2 rounded-full bg-white text-canvas hover:bg-accent hover:text-white px-4 py-2.5 text-sm font-semibold transition-colors';
+  const linkBtn = 'inline-flex items-center gap-2 rounded-full bg-white/10 text-white hover:bg-white/20 px-4 py-2.5 text-sm font-semibold transition-colors';
 
   return (
     <motion.div
@@ -646,19 +646,15 @@ export default function ProjectDetailModal({ project, projects, onClose, onSelec
         <div key={project.id}>
           {/* ── COVER ── */}
           <section id="cs-cover" className="relative min-h-[calc(100svh-4rem)] flex flex-col justify-end overflow-hidden">
-            <div className="absolute inset-0" aria-hidden="true">
-              <div className="w-full h-full bg-dots opacity-70" />
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/70 to-canvas/20" aria-hidden="true" />
-            <motion.div aria-hidden="true" className="absolute -bottom-40 -left-32 w-[560px] h-[560px] rounded-full bg-accent/[0.14] blur-[140px]" animate={{ x: [0, 60, 0], y: [0, -30, 0] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} />
+            <div className="absolute inset-0" style={{ background: 'var(--sky)', maskImage: 'linear-gradient(#000 60%, transparent)', WebkitMaskImage: 'linear-gradient(#000 60%, transparent)' }} aria-hidden="true" />
 
             <div className="relative max-w-[1100px] w-full mx-auto px-4 sm:px-6 md:px-8 pt-24 pb-10 md:pb-14">
               <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 min-w-0">
               <p style={{ animationDelay: '0.1s' }} className="cs-fade-up text-sm text-white/60">
-                {project.type} · {project.year} · {project.role}
+                {project.type}, {project.year}. {project.role}
               </p>
-              <h2 className="mt-3 font-display font-extrabold text-5xl sm:text-6xl md:text-8xl text-white tracking-[-0.03em] leading-[0.98]">
+              <h2 className="mt-3 font-display font-semibold text-5xl sm:text-6xl md:text-8xl text-white tracking-[-0.03em] leading-[0.98]">
                 {project.title.split(' ').map((w, wi) => (
                   <span key={wi} className="inline-block overflow-hidden align-bottom mr-[0.25em]">
                     <span className="cs-rise inline-block" style={{ animationDelay: `${0.15 + wi * 0.08}s` }}>
@@ -678,7 +674,7 @@ export default function ProjectDetailModal({ project, projects, onClose, onSelec
 
               <div style={{ animationDelay: '0.7s' }} className="cs-fade-up mt-7 flex flex-wrap gap-3">
                 {project.githubUrl && (
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className="liquid-btn-primary !py-2.5 !px-5 text-sm font-bold">
+                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white text-canvas hover:bg-accent px-5 py-2.5 text-sm font-semibold transition-colors">
                     <Github size={15} />
                     <span>View code on GitHub</span>
                   </a>
@@ -713,7 +709,7 @@ export default function ProjectDetailModal({ project, projects, onClose, onSelec
                 <dl className={`mt-10 grid grid-cols-2 ${project.heroImage ? '' : 'sm:grid-cols-4'} gap-x-8 gap-y-7 pt-6 border-t border-white/[0.14]`}>
                   {project.impactMetrics.map((m) => (
                     <div key={m.label}>
-                      <dt className="font-display font-extrabold text-3xl sm:text-4xl text-white leading-none tabular-nums whitespace-nowrap">
+                      <dt className="font-display font-semibold text-3xl sm:text-4xl text-white leading-none tabular-nums whitespace-nowrap">
                         <StatValue value={m.value} />
                       </dt>
                       <dd className="mt-2 text-sm text-white/55 leading-snug">{m.label}</dd>
@@ -828,7 +824,7 @@ export default function ProjectDetailModal({ project, projects, onClose, onSelec
               <button type="button" onClick={() => onSelectProject(nextProject)} className="group w-full text-left flex items-center justify-between gap-6 cursor-pointer">
                 <span>
                   <span className="block text-sm text-white/45 mb-2">Next project</span>
-                  <span className="block font-display font-extrabold text-4xl sm:text-6xl text-white group-hover:text-[var(--accent)] transition-colors tracking-tight">{nextProject.title}</span>
+                  <span className="block font-display font-semibold text-4xl sm:text-6xl text-white group-hover:text-[var(--accent)] transition-colors tracking-tight">{nextProject.title}</span>
                   {nextProject.highlight && <span className="block mt-3 text-sm sm:text-base text-white/55">{nextProject.highlight}</span>}
                 </span>
                 <span className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-full border border-white/[0.2] group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] flex items-center justify-center text-white transition-all duration-300 group-hover:translate-x-1">

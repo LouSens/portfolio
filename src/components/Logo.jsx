@@ -1,19 +1,14 @@
 import React from 'react';
 
-/* The mark: three isometric layers stacked, the top one in the accent colour. It echoes the layered object in the
-   hero, so the logo and the page speak the same shape. */
+/* The mark: a D and a K cut from one grid. The stem and the half circle make the D; the two quarter shapes lean on it
+   to make the K. */
 export default function Logo({ className = 'w-8 h-8' }) {
-  const layer = (y, fill, op) => (
-    <g transform={`translate(0 ${y})`}>
-      <path d="M16 3 L28 9.5 L16 16 L4 9.5 Z" fill={fill} fillOpacity={op} />
-      <path d="M4 9.5 V12 L16 18.5 L28 12 V9.5 L16 16 Z" fill={fill} fillOpacity={op * 0.55} />
-    </g>
-  );
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      {layer(11, 'rgb(var(--fg))', 0.35)}
-      {layer(5.5, 'rgb(var(--fg))', 0.65)}
-      {layer(0, 'var(--accent)', 1)}
+    <svg viewBox="2 6 60 52" className={className} aria-hidden="true">
+      <rect x="4" y="8" width="13" height="48" rx="4" fill="#0E2A2B" />
+      <path d="M20.5 8 a24 24 0 0 1 0 48 a1.5 1.5 0 0 1 -1.5 -1.5 V9.5 a1.5 1.5 0 0 1 1.5 -1.5 z" fill="#EC8A5E" />
+      <path d="M60 10 a24 24 0 0 1 -16 21.5 V12 a4 4 0 0 1 4 -4 h10 a2 2 0 0 1 2 2 z" fill="#7DB3C9" />
+      <path d="M60 54 a24 24 0 0 0 -16 -21.5 V52 a4 4 0 0 0 4 4 h10 a2 2 0 0 0 2 -2 z" fill="#0E2A2B" />
     </svg>
   );
 }

@@ -1,60 +1,30 @@
 import React, { lazy, Suspense, useEffect } from 'react';
 import Hero from './Hero';
-import About from './About';
-import ProjectsNetflix from './ProjectsNetflix';
-import StackBench from './StackBench';
+import Projects from './Projects';
 import { setActiveRoom } from '../utils/roomStore';
 
-const GithubRoom = lazy(() => import('./ActivitySection').then((m) => ({ default: m.GithubRoom })));
-const PhotoStrip = lazy(() => import('./PhotoStrip'));
-const AwardsSection = lazy(() => import('./AwardsSection'));
-const ScopeInquiryDrawer = lazy(() => import('./ScopeInquiryDrawer'));
+const Below = lazy(() => import('./Below'));
+const IDS = ['hero', 'work', 'about', 'moments', 'awards', 'stack', 'github', 'inquire'];
 
-const IDS = ['about', 'work', 'stack', 'github', 'moments', 'awards', 'inquire'];
-
-/* The home page: one calm vertical scroll. Each section has its own look; sideways movement happens only inside rows
-   you drag or swipe (projects, KPIs, photos). Nothing is pinned and nothing takes over the scroll. */
+/* The home page. One idea runs through it: things are piles you open. Nothing takes over the scroll. */
 export default function Home({ onOpenProject }) {
   // Tell the navbar which section is in front of you
   useEffect(() => {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActiveRoom(e.target.id)), {
-      rootMargin: '-40% 0px -55% 0px',
-    });
-    IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    // Sections that load later are picked up once they exist
-    const retry = setTimeout(() => IDS.forEach((id) => document.getElementById(id) && io.observe(document.getElementById(id))), 1200);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActiveRoom(e.target.id)), { rootMargin: '-40% 0px -55% 0px' });
+    const watch = () => IDS.forEach((id) => document.getElementById(id) && io.observe(document.getElementById(id)));
+    watch();
+    const retry = setTimeout(watch, 1200); // the sections that load later
     return () => {
       clearTimeout(retry);
       io.disconnect();
     };
   }, []);
 
-  const section = 'scroll-mt-20 border-t border-white/[0.06]';
   return (
     <>
       <Hero onOpenProject={onOpenProject} />
-      <section id="about" className={section}>
-        <About />
-      </section>
-      <section id="work" className={section}>
-        <ProjectsNetflix onOpenProject={onOpenProject} />
-      </section>
-      <section id="stack" className={section}>
-        <StackBench />
-      </section>
-      <Suspense fallback={<div className="min-h-[50svh]" />}>
-        <section id="github" className={section}>
-          <GithubRoom near />
-        </section>
-        <section id="moments" className={section}>
-          <PhotoStrip />
-        </section>
-        <AwardsSection />
-        <ScopeInquiryDrawer />
-      </Suspense>
+      <section id="work" className="sec"><Projects onOpenProject={onOpenProject} /></section>
+      <Suspense fallback={<div className="min-h-[50svh]" />}><Below /></Suspense>
     </>
   );
 }

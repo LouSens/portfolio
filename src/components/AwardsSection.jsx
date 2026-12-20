@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, FileText } from 'lucide-react';
-import SectionLabel from './SectionLabel';
+import { ArrowUpRight, FileText } from 'lucide-react';
+import { AWARD_ART } from './Art';
+import PillRow from './PillRow';
 import Lightbox from './Lightbox';
 import { ACHIEVEMENTS, AWARD_FEATURES, DEANS_LIST, EDUCATION, PROJECTS_DATA } from '../data/portfolioData';
 import { small } from '../utils/img';
@@ -15,24 +16,13 @@ function Row({ a, open, onToggle, onLightbox }) {
   const project = a.projectId && PROJECTS_DATA.find((p) => p.id === a.projectId);
   const feature = a.feature && AWARD_FEATURES.find((f) => f.id === a.feature);
   const images = feature ? [feature.lead, ...(feature.photos || []).filter((p) => p.type !== 'video')].filter((p) => p?.src) : [];
+  const art = AWARD_ART.find(([name]) => name.test(a.title))?.[1];
+  const thumb = feature?.thumb || images[0]?.src || (project?.id === 'orion' && '/media/orion/01-splash.jpg') || a.proofs?.[0]?.src;
   const lbItems = images.map((p) => ({ src: p.src, caption: p.caption }));
 
   return (
-    <li className="border-b border-white/[0.16]">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="w-full grid grid-cols-[1fr_auto] md:grid-cols-[9.5rem_17rem_1fr_auto] items-center gap-x-6 gap-y-1 py-5 text-left cursor-pointer group"
-      >
-        <span className="hidden md:block text-sm text-white/50 tabular-nums">{a.date}</span>
-        <span className="font-display font-bold text-[var(--accent)] leading-snug col-span-1 md:col-auto">{a.result}</span>
-        <span className="col-span-1 md:col-auto row-start-2 md:row-start-auto">
-          <span className="block text-white group-hover:text-[var(--accent)] transition-colors leading-snug">{a.title}</span>
-          <span className="md:hidden block text-xs text-white/50 mt-0.5">{a.date}</span>
-        </span>
-        <ChevronDown size={18} className={`row-span-2 md:row-span-1 col-start-2 md:col-start-auto text-white/50 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
-      </button>
+    <li className="award">
+      <PillRow title={a.title} strong={a.result} line={project ? `${project.title}, ${a.date}` : a.date} image={thumb && small(thumb)} art={art} badge={a.result} onClick={onToggle} expanded={open} />
 
       <AnimatePresence initial={false}>
         {open && (
@@ -43,8 +33,8 @@ function Row({ a, open, onToggle, onLightbox }) {
             transition={{ duration: 0.35, ease }}
             className="overflow-hidden"
           >
-            <div className="pb-7 md:pl-[9.5rem] grid md:grid-cols-12 gap-6 md:gap-8">
-              <div className={images.length ? 'md:col-span-7' : 'md:col-span-12 max-w-[40rem]'}>
+            <div className="award-body">
+              <div className="award-text">
                 <p className="text-xs text-white/50">{a.organizer}</p>
                 <p className="mt-2 text-[15px] text-white/75 leading-relaxed">{feature?.summary || a.detail}</p>
                 <div className="mt-3 flex flex-wrap gap-x-5">
@@ -67,14 +57,14 @@ function Row({ a, open, onToggle, onLightbox }) {
               </div>
 
               {images.length > 0 && (
-                <div className="md:col-span-5 grid grid-cols-3 gap-2">
+                <div className={`grid gap-2 self-start ${images.length === 3 ? 'grid-cols-2' : 'grid-cols-3'}`}>
                   {images.slice(0, 6).map((p, i) => (
                     <button
                       key={p.src}
                       type="button"
                       onClick={() => onLightbox(lbItems, i)}
                       aria-label={p.caption}
-                      className={`overflow-hidden rounded-lg bg-white/[0.05] cursor-zoom-in ${i === 0 ? 'col-span-3 aspect-[16/9]' : 'aspect-[4/3]'}`}
+                      className={`overflow-hidden rounded-2xl bg-white/[0.05] cursor-zoom-in ${i === 0 ? 'col-span-full aspect-[16/9]' : 'aspect-[4/3]'}`}
                     >
                       <img src={small(p.src)} alt={p.caption} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500" />
                     </button>
@@ -90,30 +80,26 @@ function Row({ a, open, onToggle, onLightbox }) {
 }
 
 export default function AwardsSection() {
-  const [openIdx, setOpenIdx] = useState(0);
+  const [openIdx, setOpenIdx] = useState(-1);
   const [lightbox, setLightbox] = useState(null);
   const show = (items, index) => setLightbox({ items, index });
 
   return (
-    <section id="awards" className="scroll-mt-20 px-5 sm:px-8 py-12 md:py-16 border-t border-white/[0.06]">
-      <div className="max-w-[1100px] mx-auto">
-        <SectionLabel label="Awards" />
-        <h2 className="font-display font-extrabold text-fluid-h2 text-white tracking-tight leading-[1.1]">
-          Awards and <span className="text-[var(--accent)]">Education</span>
-        </h2>
+    <section id="awards" className="sec">
+      <div className="wrap">
+        <div className="head"><h2>Awards and education</h2></div>
 
-        <ol className="mt-8 border-t border-white/[0.16]">
+        <ol className="rows">
           {ACHIEVEMENTS.map((a, i) => (
             <Row key={a.title} a={a} open={openIdx === i} onToggle={() => setOpenIdx(openIdx === i ? -1 : i)} onLightbox={show} />
           ))}
         </ol>
 
         {/* Education, as one more row of the same ledger */}
-        <div className="mt-12 grid md:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-3 border-t-2 border-white pt-6">
-          <p className="text-sm text-white/50">Education</p>
+        <div className="education">
           <div className="grid md:grid-cols-2 gap-x-10 gap-y-4">
             <div>
-              <h3 className="font-display font-bold text-xl text-white tracking-tight leading-snug">{EDUCATION.degree}</h3>
+              <h3 className="font-display font-semibold text-2xl text-white tracking-tight leading-snug">{EDUCATION.degree}</h3>
               <p className="mt-1 text-[15px] text-white/65">{EDUCATION.school}</p>
             </div>
             <div className="text-[15px] text-white/75 leading-relaxed">

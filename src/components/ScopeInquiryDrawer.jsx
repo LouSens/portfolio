@@ -1,7 +1,6 @@
 import PageSection from './PageSection';
 import { createPortal } from 'react-dom';
 import React, { useState, useEffect } from 'react';
-import SectionLabel from './SectionLabel';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Send,
@@ -203,24 +202,13 @@ export default function ScopeInquiryDrawer({ compact = false, panel = false }) {
     <PageSection
       panel={panel}
       id="inquire"
-      className="section-glow py-10 md:py-16 px-4 sm:px-6 md:px-8 relative overflow-hidden border-t border-white/[0.06] scroll-mt-20"
+      className="sec"
     >
-      <div className="max-w-[1100px] mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="relative grid lg:grid-cols-12 gap-10 lg:gap-16 border-t-2 border-white pt-10"
-        >
-          
-
+      <div className="wrap">
+        <div className="contact">
           {/* Left: the pitch and the direct ways to reach me */}
-          <div className="lg:col-span-5 relative z-10">
-            <SectionLabel label="Contact" />
-            <h2 className="font-display font-extrabold text-fluid-h2 text-white tracking-tight leading-[1.1]">
-              Get in <span className="text-[var(--accent)]">touch</span>
-            </h2>
+          <div className="contact-words">
+            <h2>Get in touch</h2>
             <p className="mt-5 text-[17px] text-white/70 leading-relaxed">
               Open to internships and remote part-time work in backend, full-stack and AI. Email me or use the form.
             </p>
@@ -238,7 +226,7 @@ export default function ScopeInquiryDrawer({ compact = false, panel = false }) {
                   rel={external ? 'noreferrer' : undefined}
                   aria-label={label}
                   title={label === 'Email' ? PERSONAL_INFO.email : label}
-                  className="w-12 h-12 rounded-xl border border-white/25 text-white/80 hover:text-white hover:border-white/60 hover:bg-white/10 flex items-center justify-center transition-colors"
+                  className="w-12 h-12 rounded-full border border-white/25 text-white/80 hover:text-white hover:border-white/60 hover:bg-white/10 flex items-center justify-center transition-colors"
                 >
                   <Icon size={20} aria-hidden="true" />
                 </a>
@@ -247,28 +235,28 @@ export default function ScopeInquiryDrawer({ compact = false, panel = false }) {
           </div>
 
           {/* Right: the message form */}
-          <form onSubmit={handleSubmit} className="lg:col-span-7 relative z-10 flex flex-col gap-5 select-text lg:pt-2">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5 select-text lg:pt-2">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="contact-name" className="block text-sm text-white/80 mb-2">Name or company</label>
-                <input id="contact-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Alex Chen or Acme Corp" required className="w-full bg-white/[0.03] border border-white/[0.14] rounded-xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[var(--accent)] transition-colors" />
+                <input id="contact-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Alex Chen or Acme Corp" required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors" />
               </div>
               <div>
                 <label htmlFor="contact-email" className="block text-sm text-white/80 mb-2">Email</label>
-                <input id="contact-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="alex@company.com" required className="w-full bg-white/[0.03] border border-white/[0.14] rounded-xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[var(--accent)] transition-colors" />
+                <input id="contact-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="alex@company.com" required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors" />
               </div>
             </div>
 
             <div>
               <label htmlFor="contact-message" className="block text-sm text-white/80 mb-2">Message</label>
-              <textarea id="contact-message" rows={6} value={scope} onChange={(e) => setScope(e.target.value)} placeholder="A few lines on the role or what you'd like to discuss." required className="w-full bg-white/[0.03] border border-white/[0.14] rounded-xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[var(--accent)] transition-colors resize-none leading-relaxed" />
+              <textarea id="contact-message" rows={6} value={scope} onChange={(e) => setScope(e.target.value)} placeholder="A few lines on the role or what you'd like to discuss." required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors resize-none leading-relaxed" />
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between pt-1">
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-xl bg-accent text-white px-8 py-3.5 text-sm font-display font-bold hover:brightness-110 transition cursor-pointer disabled:opacity-50 group"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto contact-send cursor-pointer disabled:opacity-50 group"
               >
                 {isSubmitting ? (
                   <Loader2 size={15} className="animate-spin" />
@@ -277,10 +265,10 @@ export default function ScopeInquiryDrawer({ compact = false, panel = false }) {
                 )}
                 <span>{isSubmitting ? 'Sending...' : 'Send message'}</span>
               </button>
-              <p className="text-xs text-white/50 leading-relaxed sm:max-w-[16rem]">Your message goes straight to my inbox.</p>
+              <p className="text-sm text-white/70 leading-relaxed sm:max-w-[16rem]">Your message goes straight to my inbox.</p>
             </div>
           </form>
-        </motion.div>
+        </div>
 
         {/* Admin Messages Viewer Toggle for David */}
         {storedInquiries.length > 0 && (
