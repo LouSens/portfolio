@@ -5,6 +5,7 @@ import { EARLIER_WORK } from '../data/portfolioData';
 import { MAIN_PROJECTS, OTHER_PROJECTS } from '../data/mainProjects';
 import { small, srcSet } from '../utils/img';
 import Badge from './Badge';
+import More from './More';
 import PillRow from './PillRow';
 
 /* The main projects as a pile of cards. Each card sticks near the top and the next one slides over it until only its
@@ -41,14 +42,14 @@ function Pile({ onOpen }) {
             <h3 className="pile-bar">
               <button type="button" onClick={() => back(i)}>
                 <span>{p.title}</span>
-                <small>{p.rank?.result || p.team}<Badge result={p.rank?.result} /></small>
+                {p.rank && <small><i>{p.rank.result}</i><Badge result={p.rank.result} /></small>}
               </button>
             </h3>
             <div className="pile-body">
               <div className="pile-text">
                 <p>{p.synopsis}</p>
                 <dl>
-                  {(p.impactMetrics || []).slice(0, 2).map((m) => (
+                  {p.points.map((m) => (
                     <div key={m.label}><dt>{m.value}</dt><dd>{m.label}</dd></div>
                   ))}
                 </dl>
@@ -76,28 +77,28 @@ export default function Projects({ onOpenProject }) {
     <div className="wrap">
       <div className="head">
         <h2>Selected projects</h2>
-        <p>Hackathon projects and personal work. Open one for details.</p>
       </div>
       <Pile onOpen={onOpenProject} />
 
       <h3 className="sub">More projects</h3>
       <div className="rows rows-2">
         {OTHER_PROJECTS.map((p) => (
-          <PillRow key={p.id} title={p.title} strong={p.rank?.result || p.team} line={p.category} image={small(p.coverImage)} art={PROJECT_ART[p.id]} onClick={() => onOpenProject(p)} />
+          <PillRow key={p.id} title={p.title} strong={p.rank?.result} line={p.category} image={small(p.coverImage)} art={PROJECT_ART[p.id]} onClick={() => onOpenProject(p)} />
         ))}
       </div>
 
-      <h3 className="sub">Earlier and smaller work</h3>
-      <ul className="plain">
-        {EARLIER_WORK.map((w) => (
-          <li key={w.title}>
-            <a href={w.url} target="_blank" rel="noreferrer">
-              <span><strong>{w.title}</strong><span>{w.line}</span></span>
-              <Arrow size={18} />
-            </a>
-          </li>
-        ))}
-      </ul>
+      <More label="Smaller projects">
+        <ul className="plain">
+          {EARLIER_WORK.map((w) => (
+            <li key={w.title}>
+              <a href={w.url} target="_blank" rel="noreferrer">
+                <span><strong>{w.title}</strong><span>{w.line}</span></span>
+                <span className="plain-arrow"><Arrow size={18} /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </More>
     </div>
   );
 }

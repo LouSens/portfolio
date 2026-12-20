@@ -1,22 +1,23 @@
 import React from 'react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import ResumeButton from './ResumeButton';
 import { MAIN_PROJECTS } from '../data/mainProjects';
+import { HOME, navigate } from '../utils/route';
 
-/* The first screen: one sentence, and the five main projects held like a hand of cards. The hand is dealt once on
+/* The first screen: my name and the five main projects held like a hand of cards. The hand is dealt once on
    load and closes into a pile as you scroll towards the projects, where the same five cards open one by one. */
 export default function Hero({ onOpenProject }) {
-  const toWork = (e) => {
+  const to = (id) => (e) => {
     e.preventDefault();
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+    navigate(HOME, id);
   };
   return (
     <section id="hero" className="hero">
       <div className="hero-words">
-        <h1>I build web apps and AI systems.</h1>
-        <p>David Kurniawan, AI student at Xiamen University Malaysia. I work on the backend, the data and the models behind a product.</p>
+        <h1>David Kurniawan</h1>
         <div className="hero-actions">
-          <a href="#work" onClick={toWork} className="btn btn-solid">See my projects</a>
-          <a href={`mailto:${PERSONAL_INFO.email}`} className="btn btn-soft">Get in touch</a>
+          <a href="#work" onClick={to('work')} className="btn btn-solid">See my projects</a>
+          <a href="#contact-form" onClick={to('contact-form')} className="btn btn-soft">Get in touch</a>
+          <ResumeButton />
         </div>
       </div>
       <ul className="hand" aria-label="Main projects">

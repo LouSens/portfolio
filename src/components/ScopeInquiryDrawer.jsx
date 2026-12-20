@@ -18,6 +18,7 @@ import {
   Download,
   Loader2,
 } from 'lucide-react';
+import ResumeButton from './ResumeButton';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { navigate, routeUrl } from '../utils/route';
 
@@ -210,10 +211,10 @@ export default function ScopeInquiryDrawer({ compact = false, panel = false }) {
           <div className="contact-words">
             <h2>Get in touch</h2>
             <p className="mt-5 text-[17px] text-white/70 leading-relaxed">
-              Open to internships and remote part-time work in backend, full-stack and AI. Email me or use the form.
+              Open to internships and remote part-time work in backend, <span className="whitespace-nowrap">full-stack</span> and AI.
             </p>
 
-            <div className="mt-8 flex items-center gap-2.5">
+            <div className="mt-8 flex flex-wrap items-center gap-2.5">
               {[
                 { label: 'GitHub', href: PERSONAL_INFO.github, Icon: Github, external: true },
                 { label: 'LinkedIn', href: PERSONAL_INFO.linkedin, Icon: Linkedin, external: true },
@@ -231,25 +232,26 @@ export default function ScopeInquiryDrawer({ compact = false, panel = false }) {
                   <Icon size={20} aria-hidden="true" />
                 </a>
               ))}
+              <ResumeButton />
             </div>
           </div>
 
           {/* Right: the message form */}
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5 select-text lg:pt-2">
+          <form id="contact-form" onSubmit={handleSubmit} className="scroll-mt-28 flex flex-col gap-5 select-text lg:pt-2">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="contact-name" className="block text-sm text-white/80 mb-2">Name or company</label>
-                <input id="contact-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Alex Chen or Acme Corp" required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors" />
+                <label htmlFor="contact-name" className="block text-sm text-white/80 mb-2">Name</label>
+                <input id="contact-name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors" />
               </div>
               <div>
                 <label htmlFor="contact-email" className="block text-sm text-white/80 mb-2">Email</label>
-                <input id="contact-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="alex@company.com" required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors" />
+                <input id="contact-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors" />
               </div>
             </div>
 
             <div>
               <label htmlFor="contact-message" className="block text-sm text-white/80 mb-2">Message</label>
-              <textarea id="contact-message" rows={6} value={scope} onChange={(e) => setScope(e.target.value)} placeholder="A few lines on the role or what you'd like to discuss." required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors resize-none leading-relaxed" />
+              <textarea id="contact-message" rows={6} value={scope} onChange={(e) => setScope(e.target.value)} required className="w-full bg-white/[0.03] border border-white/[0.3] rounded-2xl px-4 py-3.5 text-base sm:text-sm text-white placeholder:text-white/55 focus:outline-none focus:border-[var(--accent)] transition-colors resize-none leading-relaxed" />
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:justify-between pt-1">
@@ -265,13 +267,12 @@ export default function ScopeInquiryDrawer({ compact = false, panel = false }) {
                 )}
                 <span>{isSubmitting ? 'Sending...' : 'Send message'}</span>
               </button>
-              <p className="text-sm text-white/70 leading-relaxed sm:max-w-[16rem]">Your message goes straight to my inbox.</p>
             </div>
           </form>
         </div>
 
         {/* Admin Messages Viewer Toggle for David */}
-        {storedInquiries.length > 0 && (
+        {storedInquiries.length > 0 && window.location.search.includes('inbox') && (
           <div className="mt-6 flex items-center justify-between text-xs text-white/40">
             <span>Saved Messages: {storedInquiries.length} recorded</span>
             <button

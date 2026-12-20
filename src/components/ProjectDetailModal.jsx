@@ -400,7 +400,7 @@ function ProofScoreDemo() {
             <div key={r.label}>
               <div className="flex justify-between text-sm mb-1.5">
                 <span className={r.fixed ? 'text-white/50' : 'text-white'}>
-                  {r.label} <span className="text-white/30">· {Math.round(r.weight * 100)}%</span>
+                  {r.label} <span className="text-white/30">{Math.round(r.weight * 100)}%</span>
                 </span>
                 <span className="text-white/50 tabular-nums">{Math.round(r.value * 100)}</span>
               </div>
@@ -505,7 +505,7 @@ function HeroVisual({ project }) {
   if (!project.heroImage) return null;
   return (
     <div style={{ animationDelay: '0.5s' }} className="cs-fade-up lg:col-span-5 min-w-0">
-      <div className="rounded-3xl overflow-hidden bg-panel shadow-[0_30px_70px_-30px_rgba(14,42,43,0.5)]">
+      <div className="rounded-3xl overflow-hidden bg-panel shadow-[0_30px_70px_-30px_rgb(var(--ink-rgb)/0.5)]">
         <img src={project.heroImage} srcSet={srcSet(project.heroImage, 1600)} sizes="(max-width: 1024px) 100vw, 440px" alt={`${project.title} interface`} className="block w-full h-auto" />
       </div>
       {project.concept && <p className="mt-3 text-xs text-white/40">Concept design with sample data, not a screenshot of the deployed app.</p>}
@@ -652,7 +652,7 @@ export default function ProjectDetailModal({ project, projects, onClose, onSelec
               <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 min-w-0">
               <p style={{ animationDelay: '0.1s' }} className="cs-fade-up text-sm text-white/60">
-                {project.type}, {project.year}. {project.role}
+                {project.type}, {project.year}. <span className="whitespace-nowrap">{project.role}</span>
               </p>
               <h2 className="mt-3 font-display font-semibold text-5xl sm:text-6xl md:text-8xl text-white tracking-[-0.03em] leading-[0.98]">
                 {project.title.split(' ').map((w, wi) => (
@@ -705,14 +705,14 @@ export default function ProjectDetailModal({ project, projects, onClose, onSelec
                 )}
               </div>
 
-              {project.impactMetrics && (
-                <dl className={`mt-10 grid grid-cols-2 ${project.heroImage ? '' : 'sm:grid-cols-4'} gap-x-8 gap-y-7 pt-6 border-t border-white/[0.14]`}>
-                  {project.impactMetrics.map((m) => (
+              {project.points && (
+                <dl className={`mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-7 pt-6 border-t border-white/[0.14]`}>
+                  {project.points.map((m) => (
                     <div key={m.label}>
-                      <dt className="font-display font-semibold text-3xl sm:text-4xl text-white leading-none tabular-nums whitespace-nowrap">
+                      <dt className="font-display font-semibold text-2xl text-white leading-tight tabular-nums">
                         <StatValue value={m.value} />
                       </dt>
-                      <dd className="mt-2 text-sm text-white/55 leading-snug">{m.label}</dd>
+                      <dd className="mt-1.5 text-base text-white/75 leading-snug">{m.label}</dd>
                     </div>
                   ))}
                 </dl>

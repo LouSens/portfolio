@@ -1,8 +1,7 @@
 import React from 'react';
 import About from './About';
-import PhotoPiles from './PhotoPiles';
 import AwardsSection from './AwardsSection';
-import ToolShelf from './ToolShelf';
+import Laptop from './Laptop';
 import { GithubRoom } from './ActivitySection';
 import ScopeInquiryDrawer from './ScopeInquiryDrawer';
 
@@ -11,9 +10,8 @@ export default function Below() {
   return (
     <>
       <section id="about" className="sec"><About /></section>
-      <section id="moments" className="sec"><PhotoPiles /></section>
       <AwardsSection />
-      <section id="stack" className="sec"><ToolShelf /></section>
+      <section id="stack" className="sec"><Laptop /></section>
       <section id="github" className="sec"><GithubRoom near /></section>
       <ScopeInquiryDrawer />
     </>

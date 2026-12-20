@@ -15,7 +15,7 @@ export const Live = (p) => <Svg {...p}><rect x="2" y="4" width="20" height="16" 
 // Two-tone marks for the facts about me
 const Mark = ({ bg, children }) => <span className="mark" style={{ background: bg }}><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">{children}</svg></span>;
 export const MARKS = {
-  Studying: <Mark bg="#C4DCE6"><path d="M6 11 V16.5 Q12 20.5 18 16.5 V11 Z" fill="#5E9BB5" /><path d="M12 4 L22.5 9.2 L12 14.4 L1.5 9.2 Z" fill="#0E2A2B" /></Mark>,
-  Focus: <Mark bg="#D2CAE8"><rect x="3" y="3" width="11" height="15" rx="3" fill="#836DC0" transform="rotate(-10 8 10)" /><rect x="9.5" y="6" width="11.5" height="15.5" rx="3" fill="#0E2A2B" /></Mark>,
-  'Looking for': <Mark bg="#F4BB9D"><path d="M8.5 8 V6 Q8.5 4 10.5 4 H13.5 Q15.5 4 15.5 6 V8" fill="none" stroke="#DD7142" strokeWidth="2.4" /><rect x="2" y="7.5" width="20" height="13" rx="4" fill="#0E2A2B" /><rect x="10" y="12" width="4" height="4" rx="1.5" fill="#F4BB9D" /></Mark>,
+  Studying: <Mark bg="#C4DCE6"><path d="M6 11 V16.5 Q12 20.5 18 16.5 V11 Z" fill="#5E9BB5" /><path d="M12 4 L22.5 9.2 L12 14.4 L1.5 9.2 Z" fill="var(--ink)" /></Mark>,
+  Focus: <Mark bg="#D2CAE8"><rect x="3" y="3" width="11" height="15" rx="3" fill="#836DC0" transform="rotate(-10 8 10)" /><rect x="9.5" y="6" width="11.5" height="15.5" rx="3" fill="var(--ink)" /></Mark>,
+  'In a team': <Mark bg="#F4BB9D"><rect x="2.5" y="3" width="19" height="8" rx="3" fill="#DD7142" /><rect x="2.5" y="13" width="19" height="8" rx="3" fill="var(--ink)" /><circle cx="7" cy="7" r="1.5" fill="#F4BB9D" /><circle cx="7" cy="17" r="1.5" fill="#F4BB9D" /></Mark>,
 };

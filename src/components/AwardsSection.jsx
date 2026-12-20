@@ -4,8 +4,10 @@ import { ArrowUpRight, FileText } from 'lucide-react';
 import { AWARD_ART } from './Art';
 import PillRow from './PillRow';
 import Lightbox from './Lightbox';
-import { ACHIEVEMENTS, AWARD_FEATURES, DEANS_LIST, EDUCATION, PROJECTS_DATA } from '../data/portfolioData';
-import { small } from '../utils/img';
+import Badge from './Badge';
+import More from './More';
+import { ACHIEVEMENTS, AWARD_FEATURES, PROJECTS_DATA } from '../data/portfolioData';
+import { small, srcSet } from '../utils/img';
 
 const ease = [0.22, 1, 0.36, 1];
 const link = 'group inline-flex items-center gap-1.5 py-1.5 text-sm text-[var(--accent)] hover:text-white transition-colors cursor-pointer';
@@ -22,7 +24,7 @@ function Row({ a, open, onToggle, onLightbox }) {
 
   return (
     <li className="award">
-      <PillRow title={a.title} strong={a.result} line={project ? `${project.title}, ${a.date}` : a.date} image={thumb && small(thumb)} art={art} badge={a.result} onClick={onToggle} expanded={open} />
+      <PillRow title={a.title} strong={a.result} line={project ? `${project.title}, ${a.date}` : a.date} image={thumb && small(thumb)} art={art} badge={a.badge || a.result} onClick={onToggle} expanded={open} />
 
       <AnimatePresence initial={false}>
         {open && (
@@ -79,49 +81,53 @@ function Row({ a, open, onToggle, onLightbox }) {
   );
 }
 
+/* The result I am most proud of, with its photos in view */
+function Lead({ a, onLightbox }) {
+  const { lead, photos } = AWARD_FEATURES.find((f) => f.id === a.feature);
+  const project = PROJECTS_DATA.find((p) => p.id === a.projectId);
+  const shown = [lead, ...['fekdi-display', 'expo-hall', 'demo-tablet'].map((n) => photos.find((p) => p.src.includes(n)))];
+  const photo = (p, i) => (
+    <button key={p.src} type="button" onClick={() => onLightbox(shown, i)} aria-label={p.caption}>
+      <img src={small(p.src)} srcSet={i ? undefined : srcSet(p.src)} sizes="(min-width: 900px) 680px, 92vw" alt={p.caption} loading="lazy" decoding="async" />
+    </button>
+  );
+  return (
+    <article className="award-lead">
+      <div className="award-lead-photo">{photo(shown[0], 0)}</div>
+      <div className="tile award-lead-text">
+        <Badge result={a.result} />
+        <h3>{a.title}</h3>
+        <p><strong>{a.result}</strong></p>
+        <p>{a.detail}</p>
+        <button type="button" className={link} onClick={() => { window.location.hash = `project=${project.id}`; }}>{project.title} <ArrowUpRight size={14} /></button>
+      </div>
+      <div className="award-lead-more">{shown.slice(1).map((p, i) => photo(p, i + 1))}</div>
+    </article>
+  );
+}
+
+const MAIN = 5; // the awards that matter most for work come first in the data
+
 export default function AwardsSection() {
   const [openIdx, setOpenIdx] = useState(-1);
   const [lightbox, setLightbox] = useState(null);
   const show = (items, index) => setLightbox({ items, index });
+  const rows = (from, to) => (
+    <ol className="rows">
+      {ACHIEVEMENTS.slice(from, to).map((a, k) => {
+        const i = from + k;
+        return <Row key={a.title} a={a} open={openIdx === i} onToggle={() => setOpenIdx(openIdx === i ? -1 : i)} onLightbox={show} />;
+      })}
+    </ol>
+  );
 
   return (
     <section id="awards" className="sec">
       <div className="wrap">
-        <div className="head"><h2>Awards and education</h2></div>
-
-        <ol className="rows">
-          {ACHIEVEMENTS.map((a, i) => (
-            <Row key={a.title} a={a} open={openIdx === i} onToggle={() => setOpenIdx(openIdx === i ? -1 : i)} onLightbox={show} />
-          ))}
-        </ol>
-
-        {/* Education, as one more row of the same ledger */}
-        <div className="education">
-          <div className="grid md:grid-cols-2 gap-x-10 gap-y-4">
-            <div>
-              <h3 className="font-display font-semibold text-2xl text-white tracking-tight leading-snug">{EDUCATION.degree}</h3>
-              <p className="mt-1 text-[15px] text-white/65">{EDUCATION.school}</p>
-            </div>
-            <div className="text-[15px] text-white/75 leading-relaxed">
-              <p>GPA 3.84 of 4.00, top 16% of the AI &amp; Robotics cohort.</p>
-              <p className="mt-1">
-                Dean&apos;s List, three semesters:{' '}
-                {DEANS_LIST.map((d, i) => (
-                  <React.Fragment key={d.src}>
-                    {i > 0 && ', '}
-                    <button
-                      type="button"
-                      className="text-[var(--accent)] hover:text-white underline-offset-4 hover:underline cursor-pointer"
-                      onClick={() => show(DEANS_LIST.map((x) => ({ src: x.src, caption: `Dean's List certificate, ${x.label}` })), i)}
-                    >
-                      {d.label}
-                    </button>
-                  </React.Fragment>
-                ))}
-              </p>
-            </div>
-          </div>
-        </div>
+        <div className="head"><h2>Awards</h2></div>
+        <Lead a={ACHIEVEMENTS[0]} onLightbox={show} />
+        {rows(1, MAIN)}
+        <More label="More awards">{rows(MAIN)}</More>
       </div>
       <AnimatePresence>
         {lightbox && <Lightbox items={lightbox.items} index={lightbox.index} onClose={() => setLightbox(null)} onIndex={(index) => setLightbox((l) => ({ ...l, index }))} />}

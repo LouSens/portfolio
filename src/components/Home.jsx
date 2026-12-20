@@ -4,7 +4,7 @@ import Projects from './Projects';
 import { setActiveRoom } from '../utils/roomStore';
 
 const Below = lazy(() => import('./Below'));
-const IDS = ['hero', 'work', 'about', 'moments', 'awards', 'stack', 'github', 'inquire'];
+const IDS = ['hero', 'work', 'about', 'awards', 'stack', 'github', 'inquire'];
 
 /* The home page. One idea runs through it: things are piles you open. Nothing takes over the scroll. */
 export default function Home({ onOpenProject }) {
