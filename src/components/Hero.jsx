@@ -3,7 +3,7 @@ import ResumeButton from './ResumeButton';
 import { MAIN_PROJECTS } from '../data/mainProjects';
 import { HOME, navigate } from '../utils/route';
 
-/* The first screen: my name, one line on what I do, and the five main projects held like a hand of cards. The hand is dealt once on
+/* The first screen: my name and the five main projects held like a hand of cards. The hand is dealt once on
    load and closes into a pile as you scroll towards the projects, where the same five cards open one by one. */
 export default function Hero({ onOpenProject }) {
   const to = (id) => (e) => {
@@ -14,7 +14,6 @@ export default function Hero({ onOpenProject }) {
     <section id="hero" className="hero">
       <div className="hero-words">
         <h1>David Kurniawan</h1>
-        <p>AI student who builds web apps and AI systems</p>
         <div className="hero-actions">
           <a href="#work" onClick={to('work')} className="btn btn-solid">See my projects</a>
           <a href="#contact-form" onClick={to('contact-form')} className="btn btn-soft">Get in touch</a>
