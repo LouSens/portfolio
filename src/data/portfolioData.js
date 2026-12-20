@@ -1221,13 +1221,11 @@ export const DPICKLEBALL = {
 const SDC_DIR = '/media/sdc/';
 export const SDC = {
   id: 'sdc',
-  lead: { src: SDC_DIR + 'finals-podium.webp', w: 1800, h: 1200, caption: 'Pitching Adept in the finals' },
+  thumb: SDC_DIR + 'hallway.webp',
+  lead: { src: SDC_DIR + 'finals-pitch.webp', w: 1800, h: 1200, caption: 'Pitching Adept in the finals' },
   photos: [
-    { src: SDC_DIR + 'coding.webp', w: 1800, h: 1200, caption: 'Building Adept during the hackathon' },
-    { src: SDC_DIR + 'team-table.webp', w: 1800, h: 1200, caption: 'Team Pecel Lele at our table' },
-    { src: SDC_DIR + 'team-hallway.webp', w: 1800, h: 1201, caption: 'Checking the build before the pitch' },
-    { src: SDC_DIR + 'auditorium-team.webp', w: 1800, h: 1200, caption: 'The team in the auditorium' },
-    { src: SDC_DIR + 'mentoring-group.webp', w: 1800, h: 753, caption: 'All the teams at the mentoring session' },
+    { src: SDC_DIR + 'hallway.webp', w: 1800, h: 1200, caption: 'Checking the build before the pitch' },
+    { src: SDC_DIR + 'auditorium.webp', w: 1800, h: 1200, caption: 'The team in the auditorium' },
   ],
 };
 

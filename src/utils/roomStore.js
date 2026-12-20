@@ -19,10 +19,10 @@ export const useActiveRoom = () => useSyncExternalStore(subscribe, () => active,
 
 // Navbar entries and the rooms that belong to each
 export const NAV_SECTIONS = [
-  { id: 'about', label: 'About', rooms: ['about'] },
   { id: 'work', label: 'Projects', rooms: ['work'] },
-  { id: 'stack', label: 'Stack', rooms: ['stack'] },
-  { id: 'github', label: 'GitHub', rooms: ['github'] },
-  { id: 'awards', label: 'Awards', rooms: ['moments', 'awards'] },
+  { id: 'about', label: 'About', rooms: ['about'] },
+  { id: 'moments', label: 'Photos', rooms: ['moments'] },
+  { id: 'awards', label: 'Awards', rooms: ['awards'] },
+  { id: 'stack', label: 'Tools', rooms: ['stack', 'github'] },
   { id: 'inquire', label: 'Contact', rooms: ['inquire'] },
 ];

@@ -12,44 +12,19 @@
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <title>David Kurniawan | Full-Stack Developer &amp; AI Systems Engineer</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fonts load without holding up the first paint; text shows in the system font until they arrive. -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@400;600&display=swap"
-        rel="stylesheet" media="print" onload="this.media='all'" />
-    <!-- Theme is applied before the first paint so a returning visitor never sees a flash of the other one. -->
-    <script>
-        (function () {
-            var t = 'dark';
-            try { t = localStorage.getItem('dk-theme') || 'dark'; } catch (e) {}
-            document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
-            var m = document.createElement('meta');
-            m.name = 'theme-color';
-            m.content = t === 'light' ? '#f6f5f1' : '#050508';
-            document.head.appendChild(m);
-        })();
-    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/parkinsans/v3/-W_7XJXvQyPb1QfpBpRrfkQLfg.woff2" />
+    <meta name="theme-color" content="#F1F5F3" />
+    <meta name="color-scheme" content="light" />
     <style>
-        html,body{margin:0;background:#050508}
-        html[data-theme=light],html[data-theme=light] body{background:#f6f5f1}
-        #splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#050508;font-family:Inter,system-ui,sans-serif;transition:opacity .7s ease,transform .9s cubic-bezier(.22,1,.36,1),clip-path .9s cubic-bezier(.22,1,.36,1);clip-path:inset(0 0 0 0)}
-        #splash.out{opacity:0;transform:translateY(-3%);clip-path:inset(0 0 100% 0);pointer-events:none}
-        #splash p{margin:0;font-weight:800;letter-spacing:-0.03em;color:#fff;font-size:clamp(1.75rem,1.1rem + 3.4vw,3.5rem);opacity:0;transform:translateY(10px);animation:splash-in .7s .1s cubic-bezier(.22,1,.36,1) forwards}
-        #splash i{font-style:normal;color:#FF5A36}
-        #splash span{display:block;height:2px;width:0;margin:1rem auto 0;background:#FF5A36;animation:splash-line .8s .35s cubic-bezier(.22,1,.36,1) forwards}
-        @keyframes splash-in{to{opacity:1;transform:none}}
-        @keyframes splash-line{to{width:3.5rem}}
-        html[data-theme=light] #splash{background:#f6f5f1}
-        html[data-theme=light] #splash p{color:#111218}
-        @media (prefers-reduced-motion:reduce){#splash p,#splash span{animation-duration:.01s}#splash,#splash.out{transition:opacity .3s;clip-path:none;transform:none}}
+        /* One font file, asked for straight away; text shows in the system font until it arrives */
+        @font-face{font-family:Parkinsans;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/parkinsans/v3/-W_7XJXvQyPb1QfpBpRrfkQLfg.woff2) format('woff2')}
+        html,body{margin:0;background:#F1F5F3}
     </style>
 </head>
 
 <body class="bg-canvas text-white antialiased">
     <div id="root"></div>
-    <!-- Name only, shown at once. The app mounts underneath; main.jsx lifts this away once the page is ready. -->
-    <div id="splash" aria-hidden="true"><div style="text-align:center"><p>David Kurniawan<i>.</i></p><span></span></div></div>
     <script>
         /* Load-time readout, only when the address ends in ?debug. Shows where the seconds go on a real device. */
         if (location.search.indexOf('debug') > -1) (function () {
