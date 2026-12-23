@@ -16,7 +16,7 @@ export default function Workflow({ workflow: { inputs = [], steps = [], outputs 
         <Group name="Then" items={steps} steps />
         <Group name="Comes out" items={outputs} />
       </div>
-      {loop && <p className="small flow-loop">{loop}</p>}
+      {loop && <p className="flow-loop">{loop}</p>}
     </>
   );
 }

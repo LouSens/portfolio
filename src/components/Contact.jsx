@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import ResumeButton from './ResumeButton';
-import { Check, Out } from './Icons';
 
 const WORKER = import.meta.env?.VITE_CLOUDFLARE_WORKER_URL || 'https://portfolio-inquiries.davidk-academic.workers.dev';
 const FORM_KEY = import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || null;
@@ -54,34 +53,33 @@ export default function Contact() {
   };
 
   return (
-    <section id="inquire" className="sec">
-      <div className="wrap contact">
+    <footer id="contact">
+      <div className="wrap top">
         <div>
-          <h2>Get in touch</h2>
-          <p className="lead">Open to internships and remote <span className="nb">part-time</span> work in backend, <span className="nb">full-stack</span> and AI.</p>
-          <ul className="ways">
-            <li><a className="link" href={`mailto:${PERSONAL_INFO.email}`}>{PERSONAL_INFO.email}</a><button type="button" className="copy" onClick={() => navigator.clipboard.writeText(PERSONAL_INFO.email).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy'}</button></li>
-            <li><a className="link" href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer">LinkedIn <Out /></a></li>
-            <li><a className="link" href={PERSONAL_INFO.github} target="_blank" rel="noreferrer">GitHub <Out /></a></li>
-          </ul>
-          <ResumeButton />
-        </div>
-        <div className="thing letter">
-          <div className="thing-body" data-lean="">
-            <i className="thing-shade" /><i /><i /><i />
-            <form id="contact-form" onSubmit={submit}>
-              <label>Name<input name="name" autoComplete="name" required /></label>
-              <label>Email<input name="email" type="email" autoComplete="email" required /></label>
-              <label>Message<textarea name="message" rows={5} required /></label>
-              <button type="submit" className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Send message'}</button>
-              <p role="status" className="small">
-                {state === 'sent' && <><Check size={18} /> Sent. I will answer by email.</>}
-                {state === 'failed' && <>The message did not go through. Please write to <a className="link" href={`mailto:${PERSONAL_INFO.email}`}>my email</a> instead.</>}
-              </p>
-            </form>
+          <h2>Have a project or an internship?</h2>
+          <p>Send me a message, or see more of my work.</p>
+          <div className="mail">
+            <a href={`mailto:${PERSONAL_INFO.email}`}>{PERSONAL_INFO.email}</a>
+            <button type="button" className="link" onClick={() => navigator.clipboard.writeText(PERSONAL_INFO.email).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy'}</button>
+          </div>
+          <div className="act">
+            <a className="btn pale" href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+            <a className="btn pale" href={PERSONAL_INFO.github} target="_blank" rel="noopener">GitHub</a>
+            <ResumeButton />
           </div>
         </div>
+        <form id="contact-form" onSubmit={submit}>
+          <label>Name<input name="name" autoComplete="name" required /></label>
+          <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+          <label className="wide">Message<textarea name="message" rows={4} required /></label>
+          <button type="submit" className="btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending' : 'Send message'}</button>
+          <p role="status">
+            {state === 'sent' && 'Sent. I will answer by email.'}
+            {state === 'failed' && <>The message did not go through. Please write to <a className="link" href={`mailto:${PERSONAL_INFO.email}`}>my email</a> instead.</>}
+          </p>
+        </form>
       </div>
-    </section>
+      <div className="name" aria-hidden="true">David Kurniawan</div>
+    </footer>
   );
 }

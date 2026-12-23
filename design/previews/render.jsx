@@ -2,7 +2,7 @@
 // Usage: /design/previews/render.html?c=neuralvoid&view=dashboard   (see design/README.md)
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import '../../src/index.css';
+import './render.css';
 import NeuralVoidPreview, { NeuralVoidPoster } from './NeuralVoidPreview';
 import LegalRagPreview, { LegalRagPoster } from './LegalRagPreview';
 

@@ -22,7 +22,7 @@ export default function ProofScore() {
       <div>
         <p className="score-total" aria-live="polite">{Math.round(total)}<span> of 100</span></p>
         <ul>{rows.map(([name, w, v]) => <li key={name}><span>{name}</span><span>{Math.round(w * v)} of {w}</span><i style={{ width: `${w * 2.5}%` }}><b style={{ transform: `scaleX(${v})` }} /></i></li>)}</ul>
-        <p className="small">Example person. The weights and proof levels are the ones the engine uses.</p>
+        <p className="small-print">Example person. The weights and proof levels are the ones the engine uses.</p>
       </div>
     </div>
   );

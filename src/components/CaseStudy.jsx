@@ -1,61 +1,53 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { MEASURED, STAGE } from '../data/mainProjects';
-import { PROJECTS_DATA } from '../data/portfolioData';
+import { PROJECTS_DATA } from '../data/projects';
+import { FEATURED, MEASURED } from '../data/showcase';
 import { small, srcSet } from '../utils/img';
-import { isStill } from '../utils/scroll';
+import { choose } from '../utils/videos';
 import Lightbox from './Lightbox';
-import More from './More';
-import Workflow from './Workflow';
 import ProofScore from './ProofScore';
-import { Left, Out } from './Icons';
+import Shot from './Shot';
+import Workflow from './Workflow';
+import { Left } from './Icons';
 
-const EASE = 'cubic-bezier(.2,.8,.2,1)';
-const inView = (r) => r.width > 40 && r.bottom > 0 && r.top < window.innerHeight;
+const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SIZES = '(max-width: 1000px) 100vw, 760px';
 
-export default function CaseStudy({ project: p, from, onClose, onNext }) {
+export default function CaseStudy({ id, onClose, onNext }) {
+  const p = PROJECTS_DATA.find((x) => x.id === id);
   const box = useRef(null);
-  const top = useRef(null);
   const [view, setView] = useState(null);
-  const stage = STAGE.find((s) => s.id === p.id);
-  const cover = stage?.shot || p.coverImage;
-  const tint = stage && !stage.dark ? stage.ground : '#E6EAF3';
+  const film = FEATURED.find((f) => f.id === p.id);
   const shots = (p.screenCategories || []).flatMap((c) => c.screens);
   const next = PROJECTS_DATA[(PROJECTS_DATA.indexOf(p) + 1) % PROJECTS_DATA.length];
   const links = [
-    p.liveUrl && ['Open the live site', p.liveUrl],
+    p.liveUrl && ['Open the app', p.liveUrl],
     p.githubUrl && ['See the code', p.githubUrl.replace(/\.git$/, '')],
     p.hfUrl && ['Model on Hugging Face', p.hfUrl],
     p.wandbUrl && ['Training runs', p.wandbUrl],
     ...(p.colabUrls || []).map((c) => [c.label, c.url]),
   ].filter(Boolean);
-  const facts = [p.role, stage?.team ? 'team of four' : p.isTeam ? p.team : null, p.year].filter(Boolean).join(', ');
-
-  // The picture travels from where it was to the top of the page
-  const fly = useCallback((back) => {
-    const start = from.current?.isConnected && from.current.getBoundingClientRect();
-    if (isStill() || !start || !inView(start)) return box.current.animate({ opacity: back ? [1, 0] : [0, 1] }, { duration: isStill() ? 0 : 200, fill: 'both' }).finished;
-    const end = top.current.getBoundingClientRect();
-    const away = `translate(${start.left + start.width / 2 - end.left - end.width / 2}px, ${start.top + start.height / 2 - end.top - end.height / 2}px) scale(${start.width / end.width})`;
-    const frames = (a, b) => (back ? [b, a] : [a, b]);
-    const o = { duration: back ? 420 : 600, easing: EASE, fill: 'both' };
-    box.current.querySelectorAll('[data-late]').forEach((el) => el.animate({ opacity: frames(0, 1), transform: frames('translateY(24px)', 'none') }, back ? { ...o, duration: 160 } : { ...o, delay: 180, duration: 420 }));
-    box.current.querySelector('.case-ground').animate({ opacity: frames(0, 1) }, { ...o, duration: back ? 420 : 320 });
-    return top.current.animate({ transform: frames(away, 'none') }, o).finished;
-  }, [from]);
+  const facts = [
+    p.rank && ['Result', `${p.rank.result}, ${p.rank.event}`],
+    ['My part', film?.part || [p.role, p.isTeam && p.team].filter(Boolean).join(', ')],
+    ['When', p.year],
+  ].filter(Boolean);
 
   useLayoutEffect(() => {
-    box.current.focus({ preventScroll: true });
-    fly(false);
     const was = document.title;
     document.title = `${p.title}, David Kurniawan`;
-    return () => { document.title = was; };
-  }, [fly, p]);
+    box.current.focus({ preventScroll: true });
+    if (!still()) box.current.animate({ opacity: [0, 1], transform: ['translateY(40px)', 'none'] }, { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+    choose();
+    return () => {
+      document.title = was;
+      setTimeout(choose);
+    };
+  }, [p]);
 
   const leave = useCallback(async () => {
-    if (box.current.scrollTop > window.innerHeight * 0.4) from.current = null; // the picture is out of sight
-    await fly(true);
+    if (!still()) await box.current.animate({ opacity: [1, 0], transform: ['none', 'translateY(40px)'] }, { duration: 180, easing: 'ease-in', fill: 'forwards' }).finished;
     onClose();
-  }, [fly, from, onClose]);
+  }, [onClose]);
 
   useEffect(() => {
     const key = (e) => e.key === 'Escape' && !document.querySelector('dialog[open]') && leave();
@@ -63,69 +55,49 @@ export default function CaseStudy({ project: p, from, onClose, onNext }) {
     return () => window.removeEventListener('keydown', key);
   }, [leave]);
 
-  const picture = (s) => (
-    <button key={s.src} type="button" className="shot" onClick={() => setView(shots.indexOf(s))}>
-      <img src={small(s.src)} alt={s.caption} loading="lazy" decoding="async" /><span className="small">{s.caption}</span>
-    </button>
+  const pictures = (list) => (
+    <div className="pics">
+      {list.map((s) => (
+        <button key={s.src} type="button" onClick={() => setView(shots.indexOf(s))}>
+          <img src={small(s.src)} alt="" loading="lazy" decoding="async" /><span>{s.caption}</span>
+        </button>
+      ))}
+    </div>
   );
-  const decisions = p.process || [];
 
   return (
-    <div className="case" ref={box} role="dialog" aria-modal="true" aria-label={p.title} tabIndex={-1} data-lenis-prevent style={{ '--tint': tint }}>
-      <div className="case-ground" aria-hidden="true" />
-      <div className="case-bar" data-late=""><div className="wrap"><button type="button" className="btn btn-quiet" onClick={leave}><Left /> Back</button><span>{p.title}</span></div></div>
+    <div className="case" ref={box} role="dialog" aria-modal="true" aria-label={p.title} tabIndex={-1} style={{ '--g': film?.ground || '#f3f4f7' }}>
+      <div className="case-bar"><button type="button" className="btn pale" onClick={leave}><Left /> Back</button></div>
 
-      <div className="wrap case-top">
-        <div data-late="">
-          <h1>{p.title}</h1>
-          {p.rank && <p className="lead"><strong>{p.rank.result}, {p.rank.event}</strong></p>}
-          <p className="lead">{p.synopsis}</p>
-          <p className="small">{facts}</p>
-          <div className="row">{links.slice(0, 2).map(([name, href], i) => <a key={href} className={i ? 'btn btn-quiet' : 'btn'} href={href} target="_blank" rel="noreferrer">{name} <Out /></a>)}</div>
+      <header className="case-top">
+        <div className="wrap">
+          <div>
+            <h1>{p.title}</h1>
+            <p>{p.synopsis}</p>
+            <div className="act">{links.map(([name, href], i) => <a key={href} className={i ? 'btn pale' : 'btn'} href={href} target="_blank" rel="noopener">{name}</a>)}</div>
+          </div>
+          {film ? <Shot id={p.id} title={p.title} sizes={SIZES} own /> : <div className="shot"><img src={small(p.coverImage)} srcSet={srcSet(p.coverImage)} sizes={SIZES} alt="" /></div>}
+          <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         </div>
-        <div className="case-cover" ref={top}><i /><i /><i /><img src={small(cover)} srcSet={srcSet(cover)} sizes="(min-width: 900px) 700px, 92vw" alt="" /></div>
-      </div>
+      </header>
 
-      <div data-late="">
-        <section className="wrap case-two">
-          <div><h2>The problem</h2><p>{p.problem}</p></div>
-          <div><h2>What {p.isTeam ? 'we' : 'I'} built</h2><p>{p.solution}</p></div>
-        </section>
-
-        <section className="wrap case-part"><h2>How it works</h2><Workflow workflow={p.workflow} /></section>
-
-        {p.id === 'kerjacerdas' && <section className="wrap case-part"><h2>Try the score</h2><ProofScore /></section>}
-
-        {decisions.length > 0 && (
-          <section className="wrap case-part">
-            <h2>Decisions</h2>
-            <div className="asks">{decisions.map((d, i) => <details key={d.decision} open={i === 0}><summary>{d.decision}</summary><p>{d.reasoning}</p></details>)}</div>
-          </section>
-        )}
-
-        {MEASURED[p.id] && (
-          <section className="wrap case-part"><h2>What was measured</h2><dl className="measured">{MEASURED[p.id].map(([n, what]) => <div key={n}><dt>{n}</dt><dd>{what}</dd></div>)}</dl></section>
-        )}
-
-        {p.walkthrough && (
-          <section className="wrap case-part"><h2>{p.film ? 'The film' : 'A walkthrough'}</h2>
-            <video controls preload="none" playsInline poster={p.walkthrough.poster} src={p.walkthrough.src} />
-          </section>
-        )}
-
+      <div className="wrap">
+        <section><h2>The problem</h2><p>{p.problem}</p></section>
+        <section><h2>What {p.isTeam ? 'we' : 'I'} built</h2><p>{p.solution}</p></section>
+        <section><h2>How it works</h2><Workflow workflow={p.workflow} /></section>
+        {p.id === 'kerjacerdas' && <section><h2>Try the score</h2><ProofScore /></section>}
+        {MEASURED[p.id] && <section><h2>What was measured</h2><dl className="measured">{MEASURED[p.id].map(([n, what]) => <div key={n}><dt>{n}</dt><dd>{what}</dd></div>)}</dl></section>}
         {shots.length > 0 && (
-          <section className="wrap case-part"><h2>Screens</h2>
-            <div className="shots">{shots.slice(0, 4).map(picture)}</div>
-            {shots.length > 4 && <More label="More screens"><div className="shots">{shots.slice(4).map(picture)}</div></More>}
+          <section><h2>Screens</h2>
+            <div>
+              {pictures(shots.slice(0, 4))}
+              {shots.length > 4 && <details><summary>More screens</summary>{pictures(shots.slice(4))}</details>}
+            </div>
           </section>
         )}
-
-        <section className="wrap case-part">
-          <More label="How each part works"><dl className="parts">{p.parts.map((x) => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}</dl></More>
-          {links.length > 2 && <p className="links">{links.slice(2).map(([name, href]) => <a key={href} className="link" href={href} target="_blank" rel="noreferrer">{name} <Out /></a>)}</p>}
-        </section>
-
-        <div className="wrap case-end"><button type="button" onClick={() => onNext(next)}><span className="small">Next project</span><strong>{next.title}</strong></button></div>
+        {p.process?.length > 0 && <section><h2>Decisions</h2><div>{p.process.map((d) => <details key={d.decision}><summary>{d.decision}</summary><p>{d.reasoning}</p></details>)}</div></section>}
+        <section><h2>The parts</h2><div>{p.parts.map((x) => <details key={x.title}><summary>{x.title}</summary><p>{x.text}</p></details>)}</div></section>
+        <button type="button" className="case-next" onClick={() => onNext(next.id)}><span>Next project</span><strong>{next.title}</strong></button>
       </div>
       {view != null && <Lightbox items={shots} index={view} onClose={() => setView(null)} onIndex={setView} />}
     </div>

@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'url';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
     plugins: [react()],
     publicDir: 'static',
     resolve: {
@@ -15,12 +15,11 @@ export default defineConfig({
         port: 5173,
     },
     build: {
+        copyPublicDir: !isSsrBuild,
         rollupOptions: {
             output: {
-                manualChunks: {
-                    react: ['react', 'react-dom'],
-                },
+                manualChunks: isSsrBuild ? undefined : { react: ['react', 'react-dom'] },
             },
         },
     },
-});
+}));

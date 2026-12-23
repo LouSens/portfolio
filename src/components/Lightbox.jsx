@@ -14,8 +14,8 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
     if (e.key === 'Escape') e.stopPropagation();
   };
   return createPortal(
-    <dialog ref={box} className="viewer dark" aria-label={item.caption} data-lenis-prevent onClose={onClose} onKeyDown={key} onClick={(e) => e.target.tagName !== 'BUTTON' && !e.target.closest('button') && e.target.tagName !== 'IMG' && box.current.close()}>
-      <img src={item.src} alt={item.caption} />
+    <dialog ref={box} className="viewer" aria-label={item.caption} onClose={onClose} onKeyDown={key} onClick={(e) => e.target.tagName !== 'BUTTON' && !e.target.closest('button') && e.target.tagName !== 'IMG' && box.current.close()}>
+      <img src={encodeURI(item.src)} alt={item.caption} />
       <div>
         <p>{item.caption}</p>
         {items.length > 1 && <><button type="button" className="round" onClick={() => step(-1)} aria-label="Previous picture"><Left /></button><button type="button" className="round" onClick={() => step(1)} aria-label="Next picture"><Right /></button></>}
