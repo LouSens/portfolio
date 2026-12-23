@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import ResumeButton from './ResumeButton';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { navigate, routeUrl } from '../utils/route';
+
 
 /* compact: the home page version (status and one-tap links). The Contact page adds the message form. */
 export default function ScopeInquiryDrawer({ compact = false, panel = false }) {

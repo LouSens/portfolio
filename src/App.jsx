@@ -8,13 +8,13 @@ import Home from './components/Home';
 import Footer from './components/Footer';
 
 import { PROJECTS_DATA } from './data/portfolioData';
-import { HOME, PAGES, parseRoute, routeUrl, takePendingSection } from './utils/route';
+import { homeUrl } from './utils/route';
+import { setLenis } from './utils/scroll';
 
 // Heavy pieces load after the first paint: three.js for the background, and the case study view.
 const ProjectDetailModal = lazy(() => import('./components/ProjectDetailModal'));
 // Below the fold: fetched alongside the main script, rendered once the hero is already on screen.
 
-const HOME_TITLE = typeof document !== 'undefined' ? document.title : '';
 const IS_PHONE = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
 // On a phone's first load, entrance animations are skipped: content that waits on a JS animation
 // stays invisible for as long as the phone is busy, which reads as a black page.
@@ -26,8 +26,6 @@ const NO_INTRO = { id: 'no-intro', isPresent: true, initial: false, register: ()
 export default function App() {
   const lenisRef = useRef(null);
   const [activeModalProject, setActiveModalProject] = useState(null);
-  // Which page is showing: the long home page, or one of the dedicated pages the navbar links to.
-  const [route, setRoute] = useState(() => parseRoute());
   // Bumped every time a case study closes: remounting <main> replays every entrance animation,
   // which otherwise only run once per page load.
   const [homeKey, setHomeKey] = useState(0);
@@ -51,6 +49,7 @@ export default function App() {
       touchMultiplier: 2,
     });
     lenisRef.current = lenis;
+    setLenis(lenis);
 
     let rafId;
     function raf(time) {
@@ -62,6 +61,7 @@ export default function App() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      setLenis(null);
     };
   }, []);
 
@@ -87,29 +87,6 @@ export default function App() {
   // back button closes it and lands on the page it was opened from.
   const modalOpen = useRef(false);
   const modalInHistory = useRef(false);
-
-  // A new page starts at its top.
-  const routeMounted = useRef(false);
-  useLayoutEffect(() => {
-    const page = PAGES.find((p) => p.route === route);
-    document.title = page ? `${page.label} | David Kurniawan` : HOME_TITLE;
-    if (!routeMounted.current) {
-      routeMounted.current = true;
-      return;
-    }
-    const section = takePendingSection();
-    const jump = () => {
-      const el = section && document.getElementById(section);
-      const y = el ? el.getBoundingClientRect().top + window.scrollY : 0;
-      window.scrollTo({ top: y, behavior: 'instant' });
-      lenisRef.current?.scrollTo(y, { immediate: true, force: true });
-    };
-    jump();
-    // The 3D page settles its room heights a moment after it mounts, so land again once it has
-    if (!section) return undefined;
-    const timers = [250, 800, 1600].map((ms) => setTimeout(jump, ms));
-    return () => timers.forEach(clearTimeout);
-  }, [route]);
 
   // Sync page and modal with URL hash
   useEffect(() => {
@@ -138,7 +115,6 @@ export default function App() {
         setHomeKey((k) => k + 1);
       }
       modalInHistory.current = false;
-      setRoute(parseRoute(hash));
     };
 
     handleHash();
@@ -168,7 +144,7 @@ export default function App() {
     modalOpen.current = false;
     setActiveModalProject(null);
     setHomeKey((k) => k + 1);
-    window.history.replaceState(null, '', routeUrl(route));
+    window.history.replaceState(null, '', homeUrl());
   };
 
   return (
@@ -176,11 +152,11 @@ export default function App() {
     <div id="top" className="relative min-h-screen bg-canvas text-white font-sans selection:bg-accent/30 selection:text-white overflow-x-clip">
 
       {/* Navigation */}
-      <Navbar route={route} />
+      <Navbar />
 
       {/* Main Content Flow */}
       <PresenceContext.Provider value={IS_PHONE && homeKey === 0 ? NO_INTRO : null}>
-      <main key={`${route}-${homeKey}`} className="relative z-10 w-full overflow-x-clip">
+      <main key={homeKey} className="relative z-10 w-full overflow-x-clip">
         <Home onOpenProject={handleOpenProject} />
       </main>
       </PresenceContext.Provider>
