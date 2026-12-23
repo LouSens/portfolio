@@ -5,7 +5,7 @@ const net = (typeof navigator !== 'undefined' && navigator.connection) || {};
 const device = typeof navigator !== 'undefined' ? navigator : {};
 
 export const phone = is('(max-width: 680px)');
-export const lite = is('(prefers-reduced-motion: reduce)') || !!net.saveData || /2g|3g/.test(net.effectiveType || '')
+export const lite = is('(prefers-reduced-motion: reduce)') || !!net.saveData || /2g/.test(net.effectiveType || '')
   || (device.deviceMemory || 8) <= 2 || (device.hardwareConcurrency || 8) <= 2;
 
 export function play(box, wide) {
@@ -17,7 +17,7 @@ export function play(box, wide) {
     v.playsInline = true;
     v.preload = 'auto';
     v.tabIndex = -1;
-    v.src = `/show/${box.dataset.v}-${wide && !phone && !lite ? 'l' : 's'}.mp4`;
+    v.src = `/show/${box.dataset.v}-${wide && !phone && !lite && net.effectiveType !== '3g' ? 'l' : 's'}.mp4`;
     v.onplaying = () => {
       v.classList.add('on');
       box.classList.add('playing');
@@ -37,15 +37,22 @@ export function drop(box) {
   v.remove();
 }
 
+/* In the pile a later sheet can lie on top of a video */
+const uncovered = (box) => {
+  const r = box.getBoundingClientRect();
+  const top = document.elementFromPoint(r.left + r.width / 2, Math.min(window.innerHeight - 1, r.top + r.height * 0.4));
+  return !!top && box.closest('article').contains(top);
+};
+
 const seen = new Map();
 let timer;
 
 /* The videos most in view play; an open project or case study stops the ones behind it */
 export function choose() {
   const busy = document.hidden || document.querySelector('dialog[open], .case');
-  const best = [...seen].filter(([, r]) => r > 0.55).sort((a, b) => b[1] - a[1]).slice(0, phone ? 1 : 3).map(([el]) => el);
+  const best = busy ? [] : [...seen].filter(([el, r]) => r > 0.55 && uncovered(el)).sort((a, b) => b[1] - a[1]).slice(0, phone ? 1 : 3).map(([el]) => el);
   seen.forEach((_, box) => {
-    if (!busy && best.includes(box)) play(box, !!box.closest('.big'));
+    if (best.includes(box)) play(box, true);
     else if (phone) drop(box);
     else box.querySelector('video')?.pause();
   });
