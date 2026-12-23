@@ -1,30 +1,50 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { lite } from '../utils/videos';
 import Hero from './Hero';
 import Projects from './Projects';
-import { setActiveRoom } from '../utils/roomStore';
+import ProjectDialog from './ProjectDialog';
+import Tools from './Tools';
+import Education from './Education';
+import Awards from './Awards';
+import Contact from './Contact';
+import Lightbox from './Lightbox';
 
-const Below = lazy(() => import('./Below'));
-const IDS = ['hero', 'work', 'about', 'awards', 'stack', 'github', 'inquire'];
+export default function Home({ covered }) {
+  const [open, setOpen] = useState(null);
+  const [pictures, setPictures] = useState(null);
 
-/* The home page. One idea runs through it: things are piles you open. Nothing takes over the scroll. */
-export default function Home({ onOpenProject }) {
-  // Tell the navbar which section is in front of you
+  // Each part rises once when it comes into view. What is already on screen stays as it is.
   useEffect(() => {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setActiveRoom(e.target.id)), { rootMargin: '-40% 0px -55% 0px' });
-    const watch = () => IDS.forEach((id) => document.getElementById(id) && io.observe(document.getElementById(id)));
-    watch();
-    const retry = setTimeout(watch, 1200); // the sections that load later
-    return () => {
-      clearTimeout(retry);
-      io.disconnect();
-    };
+    const root = document.documentElement;
+    if (lite) {
+      root.classList.add('lite');
+      return undefined;
+    }
+    const parts = [...document.querySelectorAll('.in')];
+    parts.forEach((el) => el.getBoundingClientRect().top < window.innerHeight && el.classList.add('see'));
+    root.classList.add('js');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('see');
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8%' });
+    parts.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
+  const show = (items) => setPictures({ items, index: 0 });
   return (
     <>
-      <Hero onOpenProject={onOpenProject} />
-      <section id="work" className="sec"><Projects onOpenProject={onOpenProject} /></section>
-      <Suspense fallback={<div className="min-h-[50svh]" />}><Below onOpenProject={onOpenProject} /></Suspense>
+      <main>
+        <Hero onOpen={setOpen} />
+        <Projects onOpen={setOpen} />
+        <Tools />
+        <Education onPictures={show} />
+        <Awards onPictures={show} />
+      </main>
+      <Contact />
+      {open && !covered && <ProjectDialog id={open} onClose={() => setOpen(null)} />}
+      {pictures && <Lightbox items={pictures.items} index={pictures.index} onClose={() => setPictures(null)} onIndex={(index) => setPictures({ ...pictures, index })} />}
     </>
   );
 }

@@ -1,35 +1,27 @@
 import React from 'react';
 import ResumeButton from './ResumeButton';
-import { MAIN_PROJECTS } from '../data/mainProjects';
-import { HOME, navigate } from '../utils/route';
 
-/* The first screen: my name and the five main projects held like a hand of cards. The hand is dealt once on
-   load and closes into a pile as you scroll towards the projects, where the same five cards open one by one. */
-export default function Hero({ onOpenProject }) {
-  const to = (id) => (e) => {
-    e.preventDefault();
-    navigate(HOME, id);
-  };
+const FAN = [
+  { id: 'adept', title: 'Adept', w: [480, 760], x: -52, y: 9, a: -6, s: 0.86, z: 2, i: 1 },
+  { id: 'radar', title: 'RADAR', w: [640, 1100], x: 0, y: 0, a: 0, s: 1, z: 5, i: 0 },
+  { id: 'kerjacerdas', title: 'KerjaCerdas', w: [480, 760], x: 52, y: 9, a: 6, s: 0.86, z: 3, i: 1 },
+];
+
+export default function Hero({ onOpen }) {
   return (
-    <section id="hero" className="hero">
-      <div className="hero-words">
-        <h1>David Kurniawan</h1>
-        <div className="hero-actions">
-          <a href="#work" onClick={to('work')} className="btn btn-solid">See my projects</a>
-          <a href="#contact-form" onClick={to('contact-form')} className="btn btn-soft">Get in touch</a>
-          <ResumeButton />
-        </div>
+    <header className="hero">
+      <div className="wrap">
+        <h1>I build web apps and AI systems.</h1>
+        <p>I’m David Kurniawan, an AI student at Xiamen University Malaysia. Open to internships and remote <span className="nb">part-time</span> work.</p>
+        <div className="act"><a className="btn" href="#projects">See my projects</a><ResumeButton /></div>
       </div>
-      <ul className="hand" aria-label="Main projects">
-        {MAIN_PROJECTS.map(({ project: p, color, peek, peekAt }, i) => (
-          <li key={p.id} style={{ '--k': i - 2, '--card': color }}>
-            <button type="button" onClick={() => onOpenProject(p)} aria-label={`Open ${p.title}`}>
-              <span className="hand-title">{p.title}</span>
-              <span className="hand-shot"><img src={peek} alt="" style={{ objectPosition: peekAt }} draggable={false} decoding="async" /></span>
-            </button>
-          </li>
+      <div className="fan">
+        {FAN.map(({ id, title, w, x, y, a, s, z, i }) => (
+          <button key={id} type="button" onClick={() => onOpen(id)} aria-label={`See ${title}`} style={{ '--x': x, '--y': y, '--a': a, '--s': s, '--z': z, '--i': i }}>
+            <img src={`/show/f-${id}-s.webp`} srcSet={`/show/f-${id}-s.webp ${w[0]}w, /show/f-${id}-l.webp ${w[1]}w`} sizes={`(max-width: 680px) ${i ? 160 : 320}px, 50vw`} width="1600" height="1000" alt="" {...(i === 0 ? { fetchpriority: 'high' } : {})} />
+          </button>
         ))}
-      </ul>
-    </section>
+      </div>
+    </header>
   );
 }

@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens. The triplets feed Tailwind (white, panel, canvas); see tailwind.config.js.
+   The page is quiet paper. Colour comes from the project in front of you. */
+:root {
+  color-scheme: light;
+  --paper: #F4F5F8;
+  --ink: #10182B;
+  --soft: #4C566B;
+  --line: rgb(16 24 43 / 0.16);
+  --focus: #2F5BEA;
+  --ink-rgb: 16 24 43;
+  --fg: var(--ink-rgb);
+  --bg-rgb: 244 245 248;
+  --panel-rgb: 255 255 255;
+  --accent: #2445B8;
+  --accent-rgb: 36 69 184;
+  --quick: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bar: 4rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+::selection { background: rgb(47 91 234 / 0.22); }
+button, a, input, textarea { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

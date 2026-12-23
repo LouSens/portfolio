@@ -8,10 +8,9 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Parkinsans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                display: ['Parkinsans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-            },
+                sans: ['Instrument Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                display: ['Instrument Sans', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                            },
             colors: {
                 // Theme-aware tokens: the RGB triplets live in index.css and flip with [data-theme].
                 // Every existing text-white / bg-white/x / border-white/x therefore becomes

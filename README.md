@@ -6,114 +6,47 @@
 
 [![React](https://img.shields.io/badge/React-18-20232A?logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Framer Motion](https://img.shields.io/badge/Framer%20Motion-12-0055FF?logo=framer&logoColor=white)](https://motion.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-KV-F38020?logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com/)
 [![HyperFrames](https://img.shields.io/badge/HyperFrames-demo%20videos-FF5A36)](https://hyperframes.heygen.com/)
 
 </div>
 
-A portfolio built with **React**, **Framer Motion** and **Tailwind CSS**. Everything is on one page built around piles of cards you open, and each project opens into a full case study.
+A showcase of my projects, built with **React** and **Vite**. One page, plus a case study for each project. The build writes the finished page into `index.html`, so it shows before any script has run.
 
 ---
 
-## ✨ What is on the site
+## What is on the site
 
-- 🃏 **Hero**: a fanned hand of five project cards that closes as you scroll.
-- 📚 **Projects**: the main five stack up as you scroll; the others are rows with drawn pictures, and earlier work is a plain list.
-- 📑 **Case studies**: every project opens a full-screen write-up (`#project=<id>`) with real screens, demo videos, a workflow diagram and the decisions behind it. The back button closes it and returns to where you were.
-- 🏆 **Awards**: the main result leads with its photos, school awards sit behind More. Each result has a badge (seal, medal or shield), and each row opens to details, photos and certificates.
-- 🧰 **Tools**: stickers on a laptop lid (`Laptop.jsx`, data in `src/data/techStack.js`); press one to see where it was used, or drag it with a mouse.
-- 📊 **GitHub activity**: commits, merged pull requests, a contribution map and languages. `scripts/snapshot-github.py` builds `src/data/githubSnapshot.json` from local clones, and `scripts/snapshot-github-public.mjs` refreshes the public numbers. The section shows it instantly and upgrades to live GitHub data when the API answers.
-- 📬 **Contact**: a message form backed by a **Cloudflare Worker + KV** counter and **Web3Forms** email dispatch.
-- 🎨 **Look**: light mode only, with a logo, icons and badges drawn for the site. Colours are CSS variables that Tailwind reads.
-- 🖱 **Hover and touch**: cards make room, drawn pictures play a small scene, and on phones they play when a row reaches the middle of the screen.
-- 🎞 **Motion**: sections ease in and out with CSS scroll-driven animations. Browsers without them, and visitors who ask for reduced motion, get the page without that movement.
+- **Projects**: five projects, each with a short recording of the real app, and four smaller ones. A project opens in a window with my part, the tools and the code.
+- **Case studies**: every project has its own address (`#project=<id>`) with screens, a workflow and the decisions behind it. The back button closes it.
+- **Tools**: pick a tool to see the projects that use it, or a project to see its tools.
+- **Education and awards**: with photos and certificates.
+- **Contact**: a message form backed by a **Cloudflare Worker + KV** counter and **Web3Forms** email.
+
+Light on a phone: a video loads only when it is on screen, one at a time on a phone. With data saver, reduced motion or a weak device the page shows pictures with a play button.
 
 ---
 
-## 🛠 Technology Stack
-
-| Domain | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Frontend Framework** | React 18 & Vite 5 | Components and fast builds |
-| **Styling** | Tailwind CSS 3 & plain CSS | Layout, glass surfaces and shared tokens |
-| **Animation** | Framer Motion & Lenis | Card and photo transitions, smooth scroll |
-| **Routing** | A small hash router (`src/utils/route.js`) | Links without a router dependency or server rewrites |
-| **Serverless Backend** | Cloudflare Workers & KV | Inquiry counter and API endpoint |
-| **Email Dispatch** | Web3Forms API | Contact form notifications |
-| **Demo Videos** | HyperFrames, Playwright | Walkthroughs rendered from real captures of each app |
-| **Typography** | Parkinsans | All text |
-
----
-
-## 📁 Repository Structure
+## Repository structure
 
 ```
 portfolio-website/
-├── index.html                  # HTML entry point
-├── vite.config.js              # Vite build setup
-├── tailwind.config.js          # Design tokens and fonts
+├── index.html
+├── scripts/prerender.mjs       # Writes the finished page into dist/index.html, part of npm run build
 ├── static/                     # Published assets
-│   ├── CV_DAVID KURNIAWAN.pdf
-│   ├── docs/                   # Pitch decks, proposals, Dean's List certificates
-│   ├── media/                  # Award photos, certificates, demo videos (media/demos)
-│   └── screenshots/            # App screens used in the case studies
-├── design/
-│   ├── previews/               # Concept designs rendered to images (see design/README.md)
-│   └── neuralvoid-ui/          # Storyboard for NeuralVoid's interface
-├── videos/                     # Demo video sources
-│   ├── build-videos.py         # One plan → the three HyperFrames compositions
-│   ├── build-storyboards.py    # Storyboard sheets for review
-│   ├── kerjacerdas-demo/       # Composition, captures, brief and storyboard
-│   ├── orion-demo/             # Same, plus the script that captures the running app
-│   ├── neuralvoid-demo/
-│   └── neuralvoid-demo-sample/ # Made-up watch history and capture scripts
-├── originals/                  # Full-size sources that are not published
-└── src/
-    ├── main.jsx
-    ├── App.jsx                 # Smooth scroll and case study state
-    ├── site.css                # Home page styles and scroll animations
-    ├── index.css               # Tokens and shared styles
-    ├── data/                   # Projects, awards, tools, GitHub snapshot
-    ├── utils/                  # Hash routes, image helpers, GitHub API, nav sections
-    └── components/
-        ├── Hero.jsx                # My name, one line and the hand of cards
-        ├── Projects.jsx            # Pile, rows and list
-        ├── Below.jsx               # Everything after Projects, loaded later
-        ├── About.jsx
-        ├── AwardsSection.jsx
-        ├── Laptop.jsx             # Tools as stickers on a laptop lid
-        ├── More.jsx               # Closed part of a list
-        ├── ActivitySection.jsx     # GitHub activity
-        ├── ScopeInquiryDrawer.jsx  # Contact links and message form
-        ├── ProjectDetailModal.jsx  # Full-screen case study
-        ├── Logo.jsx, Icons.jsx, Badge.jsx, Art.jsx  # Drawn assets
-        └── Navbar.jsx, Footer.jsx, Lightbox.jsx, PillRow.jsx
+│   ├── show/                   # Demo videos and pictures of the page (-l laptop, -s phone)
+│   ├── docs/  media/  screenshots/
+├── src/
+│   ├── App.jsx                 # The page and the case study in the address
+│   ├── server.jsx              # The page as text, for the prerender step
+│   ├── components/             # One file for each part of the page
+│   ├── data/                   # All facts: projectList, projects, showcase, portfolioData, techStack
+│   ├── styles/                 # show.css for the page, case.css for the case studies
+│   └── utils/videos.js         # Which videos play, and when
+├── design/                     # Concept designs; the only place that uses Tailwind
+├── videos/                     # Sources of the earlier demo videos
+└── originals/                  # Full-size sources that are not published
 ```
-
----
-
-## 🎬 Demo videos
-
-The walkthroughs in the case studies are silent, captioned videos of about 26 to 31 seconds, built with [HyperFrames](https://hyperframes.heygen.com/) from captures of each app:
-
-| Project | Source of the screens |
-|---|---|
-| **KerjaCerdas** | Real screenshots of the app |
-| **Orion** | The front end run locally and driven with Playwright |
-| **NeuralVoid** | The app run locally on a made-up watch history |
-
-To change one, edit the plan in `videos/build-videos.py`, then:
-
-```bash
-python videos/build-videos.py          # regenerate the compositions
-cd videos/orion-demo
-npx hyperframes check                  # lint, layout and contrast checks
-npx hyperframes render                 # needs FFmpeg on PATH
-```
-
-The web copies in `static/media/demos/` are 720p re-encodes of the renders. Renders and snapshots are not committed.
 
 ---
 
