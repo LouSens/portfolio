@@ -1,19 +1,20 @@
 import React from 'react';
+import { useLean } from '../utils/lean';
+import Projects from './Projects';
 import About from './About';
 import AwardsSection from './AwardsSection';
-import Laptop from './Laptop';
-import { GithubRoom } from './ActivitySection';
-import ScopeInquiryDrawer from './ScopeInquiryDrawer';
+import Contact from './Contact';
+import AllTools from './AllTools';
 
-/* Everything under the projects, fetched after the first screen is up */
+/* Everything under the stage, fetched after the first screen is up */
 export default function Below() {
   return (
-    <>
-      <section id="about" className="sec"><About /></section>
+    <div ref={useLean()}>
+      <Projects />
+      <About />
       <AwardsSection />
-      <section id="stack" className="sec"><Laptop /></section>
-      <section id="github" className="sec"><GithubRoom near /></section>
-      <ScopeInquiryDrawer />
-    </>
+      <Contact />
+      <AllTools />
+    </div>
   );
 }

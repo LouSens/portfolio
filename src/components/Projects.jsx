@@ -1,64 +1,49 @@
-import React from 'react';
-import { Arrow } from './Icons';
+import React, { useState } from 'react';
+import { REST, ROWS } from '../data/mainProjects';
 import { EARLIER_WORK } from '../data/portfolioData';
-import { MAIN_PROJECTS, OTHER_PROJECTS } from '../data/mainProjects';
-import { small, srcSet } from '../utils/img';
-import Badge from './Badge';
+import { small } from '../utils/img';
 import More from './More';
-import PillRow from './PillRow';
+import { Out } from './Icons';
 
-/* The main projects: one big screen each, with the result stuck on its corner like a sticker. The first is widest. */
-function Work({ onOpen }) {
-  return (
-    <ul className="work">
-      {MAIN_PROJECTS.map(({ project: p, shot }, i) => (
-        <li key={p.id}>
-          <button type="button" className="work-shot" onClick={() => onOpen(p)} aria-label={`Read about ${p.title}`}>
-            <span><img src={small(shot)} srcSet={srcSet(shot, 1600)} sizes={i ? '(min-width: 900px) 560px, 92vw' : '(min-width: 900px) 1180px, 92vw'} alt="" loading="lazy" decoding="async" /></span>
-            <Badge result={p.rank?.result} className="stuck" />
-          </button>
-          <div className="work-text">
-            <h3>{p.title}</h3>
-            {p.rank && <strong>{p.rank.result}</strong>}
-            <p>{p.synopsis}</p>
-            <div className="work-links">
-              {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer">Live site <Arrow size={16} /></a>}
-              {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer">Code <Arrow size={16} /></a>}
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
+/* The other projects: a list on the left, and on the right their screens standing behind each other. The row you point
+   at brings its screen to the front. */
+export default function Projects() {
+  const [on, setOn] = useState(0);
+  const row = (r, k) => (
+    <li key={r.id}>
+      <a href={`#project=${r.id}`} className="row-link" onMouseEnter={() => setOn(k)} onFocus={() => setOn(k)}>
+        <img className="row-shot" src={small(r.shot)} alt="" loading="lazy" decoding="async" />
+        <span className="row-words"><strong>{r.project.title}</strong><span>{r.line}</span></span>
+        <span className="row-end">{r.result}</span>
+      </a>
+    </li>
   );
-}
-
-export default function Projects({ onOpenProject }) {
   return (
-    <div className="wrap">
-      <div className="head">
-        <h2>Selected projects</h2>
+    <section id="more" className="sec">
+      <div className="wrap more-grid">
+        <div>
+          <h2>More projects</h2>
+          <ul className="list">{ROWS.map(row)}</ul>
+        </div>
+        <div className="deckle" aria-hidden="true">
+          {ROWS.map((r, k) => {
+            const back = (k - on + ROWS.length) % ROWS.length;
+            return <div key={r.id} className="card3d" style={{ '--b': back, zIndex: ROWS.length - back }} onClick={() => { window.location.hash = `project=${r.id}`; }}><i /><i /><i /><img src={small(r.shot)} alt="" loading="lazy" decoding="async" /></div>;
+          })}
+        </div>
+        <div className="more-rest">
+          <More label="See all projects">
+            <ul className="list list-two">
+              {REST.map((p) => (
+                <li key={p.id}><a href={`#project=${p.id}`} className="row-link"><span className="row-words"><strong>{p.title}</strong><span>{p.synopsis}</span></span></a></li>
+              ))}
+              {EARLIER_WORK.map((p) => (
+                <li key={p.title}><a href={p.url} target="_blank" rel="noreferrer" className="row-link"><span className="row-words"><strong>{p.title}<Out size={16} /></strong><span>{p.line.replace(', 99% test accuracy reported', '')}</span></span></a></li>
+              ))}
+            </ul>
+          </More>
+        </div>
       </div>
-      <Work onOpen={onOpenProject} />
-
-      <h3 className="sub">More projects</h3>
-      <div className="rows">
-        {OTHER_PROJECTS.map((p) => (
-          <PillRow key={p.id} title={p.title} strong={p.rank?.result} line={p.category} badge={p.rank?.result} onClick={() => onOpenProject(p)} />
-        ))}
-      </div>
-
-      <More label="Smaller projects">
-        <ul className="plain">
-          {EARLIER_WORK.map((w) => (
-            <li key={w.title}>
-              <a href={w.url} target="_blank" rel="noreferrer">
-                <span><strong>{w.title}</strong><span>{w.line}</span></span>
-                <span className="plain-arrow"><Arrow size={18} /></span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </More>
-    </div>
+    </section>
   );
 }

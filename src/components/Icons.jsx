@@ -13,5 +13,3 @@ export const Left = (p) => <Svg {...p}><path d="m14.5 6-6 6 6 6" /></Svg>;
 export const Right = (p) => <Svg {...p}><path d="m9.5 6 6 6-6 6" /></Svg>;
 export const Down = (p) => <Svg {...p}><path d="m6 9.5 6 6 6-6" /></Svg>;
 export const Check = (p) => <Svg {...p}><path d="m5 12.5 4.5 4.5L19 7.5" /></Svg>;
-
-export { Out as Arrow, Out as ArrowUp };

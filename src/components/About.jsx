@@ -1,37 +1,23 @@
 import React from 'react';
-import { ABOUT, ACHIEVEMENTS, EARLIER_WORK, PROJECTS_DATA, DIGDAYA } from '../data/portfolioData';
-import { small, srcSet } from '../utils/img';
+import { ABOUT, DIGDAYA } from '../data/portfolioData';
+import Slab from './Slab';
 
-// Counted from the data on this site, so they change when the lists do. Studying and building since Sept 2024.
-const YEARS = Math.max(1, Math.floor((Date.now() - new Date('2024-09-01').getTime()) / (365.25 * 24 * 3600 * 1000)));
-const COUNTS = [
-  [YEARS, 'years studying and building'],
-  [PROJECTS_DATA.length + EARLIER_WORK.length, 'projects and apps built'],
-  [ACHIEVEMENTS.length, 'awards and results'],
-];
 const photo = DIGDAYA.photos.find((p) => p.src.includes('demo-tablet'));
 
-/* Only what the first screen does not say: the photo on one side, the facts and counts on the other. */
 export default function About() {
   return (
-    <div className="wrap">
-      <div className="head"><h2>About</h2></div>
-      <div className="bento">
-        <figure className="about-photo">
-          <img src={small(photo.src)} srcSet={srcSet(photo.src)} sizes="(min-width: 900px) 580px, 92vw" alt={photo.caption} loading="lazy" decoding="async" />
-          <figcaption>{photo.caption}</figcaption>
+    <section id="about" className="sec">
+      <div className="wrap about">
+        <figure>
+          <Slab src={photo.src} alt={photo.caption} sizes="(min-width: 900px) 640px, 92vw" lean />
+          <figcaption className="small">{photo.caption}</figcaption>
         </figure>
-        <dl className="about-facts">
-          {ABOUT.facts.map((f) => (
-            <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>
-          ))}
-        </dl>
-        <dl className="about-counts">
-          {COUNTS.map(([n, label]) => (
-            <div key={label}><dt>{n}</dt><dd>{label}</dd></div>
-          ))}
-        </dl>
+        <div>
+          <h2>About</h2>
+          <blockquote className="lead">I expected the engine to be the hard part, but a lot of my time went into UX. The product is not the model, it is the decision it helps someone make.</blockquote>
+          <dl className="facts">{ABOUT.facts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
