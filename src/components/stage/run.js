@@ -62,8 +62,8 @@ export function runStage(root) {
     const bottom = stack ? vh - wordsH - vh * 0.03 : vh;
     const room = bottom - top;
     const homeY = (top + bottom) / 2 - vh / 2;
-    const lay = stack ? 0.62 : 0.66;
-    const gap = clamp((room * 0.95 - 0.633 * W * lay) / 1.95, 24, vw * (stack ? 0.24 : 0.15));
+    const lay = clamp((room * (stack ? 0.88 : 0.95) - 1.95 * vw * 0.08) / (0.633 * W), 0.4, stack ? 0.62 : 0.66);
+    const gap = clamp((room * (stack ? 0.88 : 0.95) - 0.633 * W * lay) / 1.95, 24, vw * (stack ? 0.24 : 0.15));
     const flat = Math.min(1, (room * 0.94) / H);
     const see = { vw, vh, persp };
     // Laptop: the slab stands up in the middle, under its title
@@ -97,11 +97,11 @@ export function runStage(root) {
       el.style.visibility = off ? 'hidden' : '';
       if (off) return;
       const reach = (persp - a.z) / persp;
-      el.style.transform = `translate3d(${(stack ? a.px : a.x) * vw * reach + px * 30}px,${(stack ? a.py : a.y) * vh * reach + py * 20}px,${d}px) rotateY(${(stack ? a.px : a.x) < 0 ? 26 : -26}deg)`;
+      el.style.transform = `translate3d(${(stack ? a.px : a.x) * vw * reach + px * 30}px,${(stack ? a.py : a.y) * Math.max(vh, stack ? 0 : 860) * reach + py * 20}px,${d}px) rotateY(${(stack ? a.px : a.x) < 0 ? 26 : -26}deg)`;
       el.style.opacity = clamp((d + 3600) / 1100) * (1 - part(d, persp * 0.3, persp * 0.55));
     });
     const bye = part(t, 0, 0.75);
-    hello.style.transform = `perspective(1500px) translate3d(0,${bye * -90}px,${bye * (stack ? 130 : 420)}px)`;
+    hello.style.transform = `perspective(1500px) translate3d(0,${bye * (stack ? -90 : -30)}px,${bye * (stack ? 130 : 420)}px)`;
     show(hello, 1 - part(t, 0.18, 0.55));
 
     // 2. The projects
@@ -111,7 +111,7 @@ export function runStage(root) {
     slabs.forEach((o, k) => {
       const p = (t - START - k * EACH) / EACH;
       const last = k === N - 1;
-      const there = (k === 0 || p > -0.14) && (last ? r < 0.45 : p < 1);
+      const there = (k === 0 || p > -0.14) && (last ? r < 0.45 : p < 1.06);
       o.el.style.visibility = there ? 'visible' : 'hidden';
       if (!there) {
         [o.mid, o.low, o.deck].forEach((e) => { if (e) e.style.visibility = 'hidden'; });
@@ -119,7 +119,7 @@ export function runStage(root) {
       }
       const come = k === 0 ? both(part(t, 0.08, 1.1)) : out(part(p, -0.14, 0.14));
       const apart = both(part(p, 0.28, 0.48)) * (1 - both(part(p, 0.74, 0.9)));
-      const leave = last ? 0 : part(p, 0.85, 1) ** 2;
+      const leave = last ? 0 : part(p, 0.82, 1.06) ** 1.6;
       let pose = {
         x: k === 0 ? mix(0, g.homeX, come) : mix(g.homeX + vw * 0.42, g.homeX, come),
         y: (k === 0 ? mix(vh * (stack ? 0.41 : 0.47), g.homeY, come) : g.homeY) + apart * g.gap * 0.1,
@@ -131,7 +131,7 @@ export function runStage(root) {
       };
       pose.x += leave * vw * 0.42;
       pose.y -= leave * vh * 0.35;
-      pose.z += leave * 620;
+      pose.z += leave * 380;
       pose.ry -= leave * 26;
       if (last && q > 0) pose = blend(blend(pose, g.laptop, both(part(q, 0, 0.42))), g.year, both(part(r, 0, 0.5)));
       const calm = 1 - part(r, 0, 0.2);
@@ -279,12 +279,24 @@ export function runStage(root) {
   measure();
   draw();
   root.classList.add('ready');
+  // Unpack the pictures of the later scenes while nothing is happening, so none of them has to do it mid-scroll
+  const early = setTimeout(() => {
+    [...slabs.map((o) => o.front.querySelector('img')), ...slabs.map((o) => o.front.querySelector('.second'))].reduce((wait, img) => wait.then(() => {
+      img.loading = 'eager';
+      return img.decode?.().catch(() => {});
+    }), Promise.resolve()).then(() => {
+      // Then let the graphics card draw every later object once, too faint to see
+      root.classList.add('warm');
+      setTimeout(() => root.classList.remove('warm'), 500);
+    });
+  }, 1500);
   raf = requestAnimationFrame(tick);
 
   return {
     height: () => g.vh,
     stop: () => {
       cancelAnimationFrame(raf);
+      clearTimeout(early);
       io.disconnect();
       ro.disconnect();
       window.removeEventListener('pointermove', move);

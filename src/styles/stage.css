@@ -28,7 +28,8 @@
 .front .second { opacity: 0; transition: opacity 0.35s; }
 .front.flip .second { opacity: 1; }
 .front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(16 24 43 / 0.14); }
-.shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.3) 50%, transparent 62%); transform: translateX(-100%); }
+.shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.3) 50%, transparent 62%); transform: translateX(-100%); will-change: transform; }
+.warm .slab:not(.slab-first) .shine { transform: none !important; }
 @media (hover: hover) { .front:hover .second { opacity: 1; } }
 
 .shade { inset: 6% 4% !important; border-radius: calc(var(--w) * 0.08); background: rgb(16 24 43 / 0.55); box-shadow: 0 0 calc(var(--w) * 0.09) calc(var(--w) * 0.05) rgb(16 24 43 / 0.55); }
@@ -81,6 +82,11 @@
 .tools span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; opacity: 0; border-radius: 0.6em; background: #fff; color: #10182B; font-weight: 600; font-size: calc(var(--w) * 0.024); line-height: 1; white-space: nowrap; }
 .tools svg { width: 1.9em; height: 1.9em; fill: currentColor; }
 .days { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.warm :is(.front, .edge, .plate, .shade, .deck) { visibility: visible !important; opacity: 0.002 !important; }
+.warm :is(.words, .tool-words, .year-words, .dots) { opacity: 0.002 !important; }
+.warm .slab-first :is(.front, .edge, .shade) { opacity: 1 !important; }
+.warm .slab-first .shade { opacity: 0.36 !important; }
 
 /* ── Words ── */
 .hello { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 1.4rem; padding: var(--bar) 1.25rem 24svh; text-align: center; will-change: transform, opacity; }
@@ -153,6 +159,23 @@
 .words-still li { padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
 .words-still li strong, .words-still li span { display: block; }
 .words-still li span { color: var(--soft); }
+.plain-one .thing img { aspect-ratio: 16 / 10; }
 .plain-tools { display: grid; justify-items: start; gap: 1rem; }
 .plain-year { display: block; width: 100%; height: clamp(20rem, 45vw, 34rem); }
 @media (max-width: 899px) { .plain-one > .wrap { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+
+/* Low phones: the three points become tabs in one line, with the text of the one you are on below */
+@media (max-width: 599px) and (max-height: 779px) {
+  .words ol { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; border: 0; padding-bottom: 3.1rem; }
+  .words li { border-bottom-color: transparent; }
+  .words li button { min-height: 2.75rem; padding: 0.3rem 0; }
+  .words li strong { font-size: 0.95rem; }
+  .words li span { position: absolute; left: 0; width: calc(100vw - 2.5rem); top: 3.1rem; visibility: hidden; }
+  .words li.on span { visibility: visible; }
+  .words li button { position: static; }
+  .words li { position: static; }
+  .words li strong { padding-bottom: 0.3rem; border-bottom: 2px solid transparent; }
+  .words li button::before { content: none; }
+  .words li.on strong { border-color: currentColor; }
+}
+@media (max-width: 379px) { .words-end { flex-direction: column-reverse; align-items: flex-start; gap: 0.6rem; } .words-end .small { max-width: none; } }
