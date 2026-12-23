@@ -493,7 +493,6 @@ export const PROJECTS_DATA = [
         screens: [
           { src: '/media/orion/01-splash.jpg', caption: 'Orion intelligent workflow engine' },
           { src: '/media/orion/09-role-select.jpg', caption: 'Sign in as employee, manager or finance' },
-          { src: '/media/orion/04-finance-signin.jpg', caption: 'Finance sign-in' },
         ],
       },
     ],
