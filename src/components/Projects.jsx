@@ -23,6 +23,14 @@ function Pile({ onOpen }) {
   useLayoutEffect(() => {
     const el = ref.current;
     const fit = () => {
+      // How tall the screen is with the phone's address bar showing. It stays the same when the bar hides, so a card
+      // keeps its layout while you scroll.
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;visibility:hidden;height:100vh;height:100svh';
+      document.body.append(probe);
+      const tall = probe.offsetHeight;
+      probe.remove();
+      el.dataset.screen = tall <= 700 ? 'shorter' : tall <= 760 ? 'short' : 'tall';
       el.style.removeProperty('--h');
       el.style.setProperty('--h', `${Math.max(...[...el.querySelectorAll('.pile-card')].map((c) => c.offsetHeight))}px`);
     };
