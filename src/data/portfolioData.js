@@ -44,8 +44,8 @@ export const PROJECTS_DATA = [
     isTeam: true,
     year: '2026',
     badge: 'FEATURED BUILD',
-    highlight: 'Finalist, top 80 of 2,000+ teams, PIDI x Digdaya Hackathon 2026',
-    rank: { event: 'PIDI x Digdaya Hackathon 2026', result: 'Finalist, top 80' },
+    highlight: 'Finalist, top 80 of 2,000+ teams, PIDI Digdaya x Hackathon 2026',
+    rank: { event: 'PIDI Digdaya x Hackathon 2026', result: 'Finalist, top 80' },
     posterAccent: 'from-white/[0.08] to-black/30',
     hasRealUI: true,
     coverImage: '/screenshots/kerjacerdas-v2/landing.webp',
@@ -326,7 +326,7 @@ export const PROJECTS_DATA = [
     ],
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'FastAPI', 'PostgreSQL + pgvector', 'Sentence Transformers', 'Tailwind v4', 'RunPod', 'Replit'],
     githubUrl: 'https://github.com/pecel-lelele/adept',
-    liveUrl: 'https://adept-my.replit.app',
+    liveUrl: null, // was adept-my.replit.app, which no longer answers; add the new address here
   },
   {
     id: 'radar',

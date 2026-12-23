@@ -1,6 +1,7 @@
 /* One place that moves the page, with or without Lenis. */
 let lenis = null;
 export const setLenis = (l) => { lenis = l; };
+export const hasLenis = () => !!lenis;
 
 export const isStill = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
