@@ -9,7 +9,7 @@
   color-scheme: light;
   /* Theme triplets feed Tailwind (white, panel, canvas); see tailwind.config.js. */
   --fg: var(--ink-rgb);
-  --bg-rgb: 242 245 251;
+  --bg-rgb: 255 255 255;
   --panel-rgb: 255 255 255;
   --bg: var(--paper);
   --surface-1: rgba(255, 255, 255, 0.78);

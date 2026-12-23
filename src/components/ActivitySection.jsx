@@ -122,7 +122,7 @@ function GitHubBlock({ near }) {
   return (
     <div>
       <div className="git">
-        <div className="tile tile-accent git-stat">
+        <div className="tile git-stat">
           <p>Commits</p>
           <div><strong>{nf(commits)}</strong><span>in {nf(repoCount)} repositories since {since}</span></div>
         </div>

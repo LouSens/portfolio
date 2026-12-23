@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, FileText } from 'lucide-react';
-import { AWARD_ART } from './Art';
 import PillRow from './PillRow';
 import Lightbox from './Lightbox';
 import Badge from './Badge';
@@ -18,13 +17,11 @@ function Row({ a, open, onToggle, onLightbox }) {
   const project = a.projectId && PROJECTS_DATA.find((p) => p.id === a.projectId);
   const feature = a.feature && AWARD_FEATURES.find((f) => f.id === a.feature);
   const images = feature ? [feature.lead, ...(feature.photos || []).filter((p) => p.type !== 'video')].filter((p) => p?.src) : [];
-  const art = AWARD_ART.find(([name]) => name.test(a.title))?.[1];
-  const thumb = feature?.thumb || images[0]?.src || (project?.id === 'orion' && '/media/orion/01-splash.jpg') || a.proofs?.[0]?.src;
   const lbItems = images.map((p) => ({ src: p.src, caption: p.caption }));
 
   return (
     <li className="award">
-      <PillRow title={a.title} strong={a.result} line={project ? `${project.title}, ${a.date}` : a.date} image={thumb && small(thumb)} art={art} badge={a.badge || a.result} onClick={onToggle} expanded={open} />
+      <PillRow title={a.title} strong={a.result} line={project ? `${project.title}, ${a.date}` : a.date} badge={a.badge || a.result} onClick={onToggle} expanded={open} />
 
       <AnimatePresence initial={false}>
         {open && (
@@ -94,7 +91,7 @@ function Lead({ a, onLightbox }) {
   return (
     <article className="award-lead">
       <div className="award-lead-photo">{photo(shown[0], 0)}</div>
-      <div className="tile award-lead-text">
+      <div className="award-lead-text">
         <Badge result={a.result} />
         <h3>{a.title}</h3>
         <p><strong>{a.result}</strong></p>

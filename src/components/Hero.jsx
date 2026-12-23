@@ -1,10 +1,9 @@
 import React from 'react';
 import ResumeButton from './ResumeButton';
-import { MAIN_PROJECTS } from '../data/mainProjects';
+import Walls from './Walls';
 import { HOME, navigate } from '../utils/route';
 
-/* The first screen: my name and the five main projects held like a hand of cards. The hand is dealt once on
-   load and closes into a pile as you scroll towards the projects, where the same five cards open one by one. */
+/* The first screen: only my name and three buttons, with the work itself curving around them. The walls part as you scroll. */
 export default function Hero({ onOpenProject }) {
   const to = (id) => (e) => {
     e.preventDefault();
@@ -12,24 +11,15 @@ export default function Hero({ onOpenProject }) {
   };
   return (
     <section id="hero" className="hero">
+      <Walls onOpenProject={onOpenProject} />
       <div className="hero-words">
-        <h1>David Kurniawan</h1>
+        <h1>David <br />Kurniawan</h1>
         <div className="hero-actions">
           <a href="#work" onClick={to('work')} className="btn btn-solid">See my projects</a>
           <a href="#contact-form" onClick={to('contact-form')} className="btn btn-soft">Get in touch</a>
           <ResumeButton />
         </div>
       </div>
-      <ul className="hand" aria-label="Main projects">
-        {MAIN_PROJECTS.map(({ project: p, color, peek, peekAt }, i) => (
-          <li key={p.id} style={{ '--k': i - 2, '--card': color }}>
-            <button type="button" onClick={() => onOpenProject(p)} aria-label={`Open ${p.title}`}>
-              <span className="hand-title">{p.title}</span>
-              <span className="hand-shot"><img src={peek} alt="" style={{ objectPosition: peekAt }} draggable={false} decoding="async" /></span>
-            </button>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

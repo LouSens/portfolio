@@ -1,6 +1,5 @@
 import React from 'react';
 import { ABOUT, ACHIEVEMENTS, EARLIER_WORK, PROJECTS_DATA, DIGDAYA } from '../data/portfolioData';
-import { MARKS } from './Icons';
 import { small, srcSet } from '../utils/img';
 
 // Counted from the data on this site, so they change when the lists do. Studying and building since Sept 2024.
@@ -20,14 +19,14 @@ export default function About() {
       <div className="bento">
         <figure className="about-photo">
           <img src={small(photo.src)} srcSet={srcSet(photo.src)} sizes="(min-width: 900px) 580px, 92vw" alt={photo.caption} loading="lazy" decoding="async" />
-          <figcaption className="glass">{photo.caption}</figcaption>
+          <figcaption>{photo.caption}</figcaption>
         </figure>
-        <dl className="tile about-facts">
+        <dl className="about-facts">
           {ABOUT.facts.map((f) => (
-            <div key={f.label}>{MARKS[f.label]}<dt>{f.label}</dt><dd>{f.value}</dd></div>
+            <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>
           ))}
         </dl>
-        <dl className="tile tile-accent about-counts">
+        <dl className="about-counts">
           {COUNTS.map(([n, label]) => (
             <div key={label}><dt>{n}</dt><dd>{label}</dd></div>
           ))}

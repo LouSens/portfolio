@@ -258,7 +258,7 @@ export default function ScopeInquiryDrawer({ compact = false, panel = false }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto contact-send cursor-pointer disabled:opacity-50 group"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto btn btn-solid cursor-pointer disabled:opacity-50 group"
               >
                 {isSubmitting ? (
                   <Loader2 size={15} className="animate-spin" />
