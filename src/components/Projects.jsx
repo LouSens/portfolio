@@ -1,29 +1,67 @@
 import React, { useEffect, useRef } from 'react';
 import { FEATURED, SMALLER } from '../data/showcase';
-import { watch } from '../utils/videos';
+import { choose, watch } from '../utils/videos';
+import { scrub, topOf } from '../utils/scrub';
 import Shot from './Shot';
 
+/* Five sheets that pile up. Each arrives at an angle and lies down on the one before; the names stay in sight at the top,
+   so the pile ends as a list of the projects. */
 export default function Projects({ onOpen }) {
-  const grid = useRef(null);
-  useEffect(() => watch(grid.current.querySelectorAll('.shot')), []);
+  const pile = useRef(null);
+  useEffect(() => watch(pile.current.querySelectorAll('.shot')), []);
+  useEffect(() => {
+    let timer;
+    const settle = () => {
+      clearTimeout(timer);
+      timer = setTimeout(choose, 160);
+    };
+    window.addEventListener('scroll', settle, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', settle);
+    };
+  }, []);
+  useEffect(() => scrub(() => {
+    const items = [...pile.current.children];
+    if (getComputedStyle(items[0]).position !== 'sticky') return [];
+    const start = topOf(pile.current);
+    const step = items[0].offsetHeight + parseFloat(getComputedStyle(pile.current).rowGap);
+    // The scroll position at which each sheet comes to rest
+    const rest = items.map((el, i) => start + i * step - parseFloat(getComputedStyle(el).top));
+    return items.flatMap((el, i) => {
+      const sheet = el.firstElementChild;
+      const tilt = i % 2 ? -5 : 5;
+      const left = items.length - 1 - i;
+      return [
+        [el, { transform: [`translateY(${step * 0.12}px) rotate(${tilt}deg)`, 'none'], easing: 'ease-out' }, rest[i] - step * 1.05, rest[i] - step * 0.08],
+        ...(left ? [[sheet, { transform: ['none', `scale(${1 - left * 0.018})`] }, rest[i], rest[items.length - 1]]] : []),
+      ];
+    });
+  }), []);
+
   return (
-    <section id="projects">
-      <div className="wrap">
-        <div className="head in"><h2>Projects</h2><p>Each video shows the real app. Open one for my part, the tools and the code.</p></div>
-        <div className="grid" ref={grid}>
+    <section id="projects" aria-labelledby="projects-title">
+      <div className="piles">
+        <ol className="wrap pile" ref={pile}>
           {FEATURED.map((p, i) => (
-            <article key={p.id} className={i ? 'card in' : 'card in big'} style={{ '--g': p.ground, '--d': i ? (i + 1) % 2 : 0 }}>
-              <Shot id={p.id} title={p.title} sizes={i ? '(max-width: 680px) 213px, (max-width: 1000px) 100vw, 610px' : '(max-width: 680px) 213px, (max-width: 1000px) 100vw, 760px'} />
-              <div className="txt">
-                <h3><button type="button" className="over" onClick={() => onOpen(p.id)}>{p.title}</button></h3>
-                {p.result && <span className="res">{p.result}</span>}
-                <p>{p.line}</p>
-                {i === 0 && <><p className="how">{p.how}</p><p className="part">{p.part}</p></>}
-                <span className="more" aria-hidden="true">See details <i /></span>
-              </div>
-            </article>
+            <li key={p.id} style={{ '--i': i, '--g': p.ground }}>
+              <article className="sheet">
+                <div className="strip"><h3><button type="button" className="over" onClick={() => onOpen(p.id)}>{p.title}</button></h3>{p.result && <span className="res">{p.result}</span>}</div>
+                <div className="open">
+                  <div className="say">
+                    <p className="line">{p.line}</p>
+                    <p className="how">{p.how}</p>
+                    <p className="part">{p.part}</p>
+                    <span className="more" aria-hidden="true">See details <i /></span>
+                  </div>
+                  <Shot id={p.id} title={p.title} sizes="(max-width: 680px) 213px, (max-width: 1000px) 100vw, 760px" />
+                </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ol>
+      </div>
+      <div className="wrap">
         <div className="small">
           {SMALLER.map((p, i) => (
             <article key={p.id} className="in" style={{ '--d': i }}>
