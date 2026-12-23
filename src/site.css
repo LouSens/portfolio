@@ -311,6 +311,21 @@ p, li, dd, figcaption { text-wrap: pretty; }
 h3, h4, dt, .about-counts dd, .pill-row-strong { text-wrap: balance; }
 
 /* ── Contact ── */
+/* The wall of screens. The plane is tilted once; only the rows move, so the browser can slide them without redrawing. */
+.wall { --tw: max(13.5rem, 25vw); --tg: calc(var(--tw) * 0.055); position: relative; height: clamp(22rem, 46vw, 44rem); margin-top: calc(var(--gap-sec) * 0.6); perspective: 1500px; perspective-origin: 50% 0; overflow: clip; -webkit-mask: linear-gradient(transparent, rgb(0 0 0 / 0.35) 13%, #000 34%, #000 70%, transparent); mask: linear-gradient(transparent, rgb(0 0 0 / 0.35) 13%, #000 34%, #000 70%, transparent); }
+.wall-plane { position: absolute; left: 50%; top: 50%; display: grid; gap: var(--tg); width: max-content; transform: translate(-50%, -50%) rotateX(26deg) rotateZ(-9deg) skewX(9deg); }
+.wall-row { display: flex; width: max-content; animation: wall-slide 80s linear infinite; }
+.wall-row:nth-child(2) { animation-direction: reverse; animation-duration: 95s; }
+.wall-row:nth-child(3) { animation-duration: 110s; }
+/* One full set of travel, centred, so both edges of the screen stay covered the whole way */
+@keyframes wall-slide { from { transform: translateX(25%); } to { transform: translateX(-25%); } }
+.wall-set { display: flex; }
+.wall button { flex: none; width: var(--tw); aspect-ratio: 16 / 10; margin-right: var(--tg); overflow: hidden; border-radius: calc(var(--tw) * 0.04); background: var(--card); box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 0.07), 0 1.2rem 2.2rem -1rem rgb(var(--ink-rgb) / 0.35); cursor: pointer; transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.wall img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+@media (max-width: 560px) { .wall-set button:nth-child(n + 5) { display: none; } }
+@media (max-width: 700px) { .wall { perspective: 900px; } }
+/* The contact panel lies on the wall */
+.wall + .sec { position: relative; padding-top: 0; margin-top: calc(clamp(22rem, 46vw, 44rem) * -0.26); scroll-margin-top: 5.5rem; }
 .contact { display: grid; gap: 2.5rem; padding: calc(var(--pad) * 1.3) var(--pad); border-radius: var(--r); background: var(--ink); color: #EEF3FC; --fg: 238 243 252; --accent: #7FD6C6; --accent-rgb: 127 214 198; }
 .contact-send { min-height: 3.25rem; padding: 0 1.75rem; border-radius: 99px; background: #F6DFC0; color: var(--ink); font-weight: 600; }
 @media (min-width: 900px) { .contact { grid-template-columns: 5fr 7fr; gap: 4rem; padding: calc(var(--pad) * 1.5); } }
@@ -347,7 +362,7 @@ h3, h4, dt, .about-counts dd, .pill-row-strong { text-wrap: balance; }
 .btn, .contact-send { position: relative; isolation: isolate; overflow: hidden; }
 .btn-solid::before, .contact-send::before { content: ''; position: absolute; z-index: -1; left: -10%; top: 100%; width: 120%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 .contact-send::before { background: #fff; }
-.pill-row, .btn, .contact-send, .pile-links a, .hand button { -webkit-tap-highlight-color: transparent; }
+.pill-row, .btn, .contact-send, .pile-links a, .hand button, .wall button { -webkit-tap-highlight-color: transparent; }
 .pill-row { transition: background 0.25s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
 .pill-row:active { transform: scale(0.985); }
 .btn:active, .contact-send:active, .pile-links a:active { transform: scale(0.95); }
@@ -404,6 +419,9 @@ h3, h4, dt, .about-counts dd, .pill-row-strong { text-wrap: balance; }
   .hand button:hover { transform: translateY(-11%) rotate(calc(var(--t) * -6deg)) scale(1.04); }
   .hand li:has(button:hover) ~ li { --push: 1; }
   .hand li:has(~ li button:hover) { --push: -1; }
+  /* The wall stops under the pointer, so a screen is easy to press, and that screen lifts */
+  .wall:hover .wall-row { animation-play-state: paused; }
+  .wall button:hover { translate: 0 -0.6rem; }
   /* A title in the pile lifts a little, as if you pull that card out */
   .pile-card:has(.pile-bar button:hover) { translate: 0 -0.55rem; }
   button.stk:hover { rotate: 0deg; scale: 1.1; z-index: 3; }
@@ -417,5 +435,5 @@ h3, h4, dt, .about-counts dd, .pill-row-strong { text-wrap: balance; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) { .hand { animation: none; } .pile-shot img, .pill-pic img, .hand button, .hand li, .pile-card, .pill-row *, .about-photo img, .mark svg, .nav-links::before, .more-body, .stk { transition: none; } .lid.on.fresh .stk { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hand, .wall-row { animation: none; } .pile-shot img, .pill-pic img, .hand button, .hand li, .wall button, .pile-card, .pill-row *, .about-photo img, .mark svg, .nav-links::before, .more-body, .stk { transition: none; } .lid.on.fresh .stk { animation: none; } }
 @media (prefers-reduced-transparency: reduce) { .glass, .nav-pill { background: var(--tile); backdrop-filter: none; } }

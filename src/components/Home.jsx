@@ -24,7 +24,7 @@ export default function Home({ onOpenProject }) {
     <>
       <Hero onOpenProject={onOpenProject} />
       <section id="work" className="sec"><Projects onOpenProject={onOpenProject} /></section>
-      <Suspense fallback={<div className="min-h-[50svh]" />}><Below /></Suspense>
+      <Suspense fallback={<div className="min-h-[50svh]" />}><Below onOpenProject={onOpenProject} /></Suspense>
     </>
   );
 }
